@@ -1,0 +1,10 @@
+PDF.js 6.3.289, build 1c8020a7d
+Copyright 2024 Mozilla Foundation. Licensed under Apache License 2.0.
+The complete license is in licenses/PDFJS-LICENSE.txt. Original copyright and license headers are retained in pdf.mjs and pdf.worker.mjs, both distributed unmodified.
+Upstream: https://github.com/mozilla/pdfjs-dist
+The reviewed upstream distribution has a LICENSE and no top-level NOTICE file.
+
+R4M / GreenMech logos, mission images and competition manual:
+Publication authorized by the owner in PRACTICE-05 (2026-12-02). These assets are not relicensed under Apache-2.0. Existing rights and attribution remain with their respective owners.
+
+Accepted application source is adapted only at generated transport, storage, practice wording and project-base boundaries; scoring calculators and Judge CSS remain unchanged.

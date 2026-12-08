@@ -1,0 +1,200 @@
+.judge-v2[data-challenge="2"] .app-header { background: var(--jr-c1-header); color: var(--jr-ink); }
+.judge-v2[data-challenge="2"] .team-table-head { background: #fff; }
+.judge-v2[data-challenge="2"] .team-actions button { background: var(--jr-c2-accent); }
+.judge-v2[data-challenge="2"] .c2-field-stage { display: grid; grid-area: map; place-items: center; align-self: stretch; min-width: 0; min-height: 0; padding: 0; }
+.judge-v2[data-challenge="2"] .c2-field { position: relative; width: min(100%, 720px, 149.873cqh); }
+.judge-v2[data-challenge="2"] .c2-field img { display: block; width: 100%; height: auto; }
+.judge-v2[data-challenge="2"] .c2-position { position: absolute; left: var(--hit-x); top: var(--hit-y); width: var(--hit-width); height: var(--hit-height); min-height: 0; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.judge-v2[data-challenge="2"] .c2-position.selected,
+.judge-v2[data-challenge="2"] .c2-position:hover,
+.judge-v2[data-challenge="2"] .c2-position:active { background: transparent; border: 0; box-shadow: none; }
+.judge-v2[data-challenge="2"] .c2-position:focus-visible { outline: none; box-shadow: none; }
+.judge-v2[data-challenge="2"] .c2-count-indicator { position: absolute; z-index: 2; left: 50%; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; color: var(--jr-ink); background: #fff; border: 2px solid transparent; border-radius: 50%; font-size: 14px; font-weight: 800; line-height: 1; pointer-events: none; user-select: none; transform: translate(-50%, -50%); }
+.judge-v2[data-challenge="2"] .c2-count-indicator.selected { color: #fff; background: var(--jr-c2-accent); border-color: #fff; }
+.judge-v2[data-challenge="2"] .c2-position:focus-visible .c2-count-indicator { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--jr-ink); }
+.judge-v2[data-challenge="2"] .c2-field[data-c2-debug="true"] .c2-position { z-index: 3; background: rgb(255 0 0 / 10%); border: 2px dashed #b00020; }
+.judge-v2[data-challenge="2"] .c2-field[data-c2-debug="true"] .c2-position::after { position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; content: ""; background: #b00020; border: 1px solid #fff; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.judge-v2[data-challenge="2"] .c2-field[data-c2-debug="true"] .c2-hotspot-debug-label { position: absolute; z-index: 3; top: 2px; left: 2px; padding: 2px 3px; color: #111; background: #fff; font-size: 8px; font-weight: 700; line-height: 1.15; text-align: left; pointer-events: none; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "header" "content" "actions" "status"; gap: 10px; min-height: 0; overflow: hidden; background: #fff; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) .inspection-header { padding: 12px 0; background: #fff; border: 0; border-bottom: 1px solid var(--jr-line); border-radius: 0; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > .compact-flow-content { grid-area: content; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > .flow-actions { grid-area: actions; display: flex; justify-content: space-between; gap: 12px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > .flow-actions > button { flex: 0 0 auto; min-width: 120px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > #flowStatus { grid-area: status; }
+.judge-v2[data-challenge="2"] .c2-scoring-content { display: grid; container-type: size; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .85fr); grid-template-rows: auto auto auto auto; grid-template-areas: "map ammo" "map violations" "map totals" "map actions"; align-content: start; gap: 12px; min-height: 0; overflow: auto; padding: 0; background: #fff; }
+.judge-v2[data-challenge="2"] .c2-ammo { grid-area: ammo; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 10px 14px; color: var(--jr-ink); background: #fff; border-bottom: 1px solid var(--jr-line); font-size: 20px; }
+.judge-v2[data-challenge="2"] .c1-violations-bar { display: flex; grid-area: violations; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 10px 14px; color: var(--jr-ink); background: #fff; border: 1px solid #efc9ce; border-radius: 8px; text-align: left; }
+.judge-v2[data-challenge="2"] .c1-violations-bar .c1-warning-count { margin-left: auto; }
+.judge-v2[data-challenge="2"] .c2-score-totals { grid-area: totals; display: grid; gap: 0; min-width: 0; padding: 0; background: #fff; }
+.judge-v2[data-challenge="2"] .c2-score-totals > span { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 10px 0; border-bottom: 1px solid var(--jr-line); color: var(--jr-ink); font-size: 20px; }
+.judge-v2[data-challenge="2"] .c2-score-totals > span:last-child { font-size: 24px; font-weight: 800; }
+.judge-v2[data-challenge="2"] .c2-score-totals > span:last-child strong { font-size: 32px; }
+.judge-v2[data-challenge="2"] .c2-scoring-content > .action-row { grid-area: actions; display: flex; justify-content: space-between; gap: 12px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .c2-scoring-content > .action-row > button { flex: 0 0 auto; min-width: 120px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > .flow-actions > button.secondary { color: var(--jr-ink); background: #d9dee3; border-color: #b7c0c7; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > .flow-actions > button:not(.secondary) { color: #fff; background: var(--jr-success); border-color: var(--jr-success); }
+body.judge-v2-body .c2-position-dialog { width: min(440px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 20px; overflow: auto; color: var(--jr-ink); background: #fff; border: 1px solid var(--jr-line); border-radius: var(--jr-radius); box-shadow: var(--jr-shadow); }
+body.judge-v2-body .c2-position-dialog-selection { padding: 16px; }
+body.judge-v2-body .c2-position-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+body.judge-v2-body .c2-position-dialog-header h2 { color: var(--jr-ink); font-size: 21px; line-height: 1.25; }
+body.judge-v2-body .c2-position-dialog-header p { margin-top: 6px; color: var(--jr-muted); font-size: 15px; }
+body.judge-v2-body .c2-position-dialog .c2-position-dialog-close { display: grid; flex: 0 0 44px; place-items: center; width: 44px; min-height: 44px; padding: 0; color: var(--jr-ink); background: transparent; border: 0; border-radius: 8px; font-size: 30px; line-height: 1; }
+body.judge-v2-body .c2-count-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+body.judge-v2-body .c2-count-options button { min-width: 0; min-height: 56px; color: var(--jr-ink); background: #eaf9fa; border: 1px solid #a7dfe2; border-radius: 9px; font-size: 20px; font-weight: 800; }
+body.judge-v2-body .c2-count-options button[aria-pressed="true"] { color: #fff; background: var(--jr-success); border-color: var(--jr-success); }
+body.judge-v2-body .c2-count-options button:focus-visible { outline: 3px solid var(--jr-ink); outline-offset: 3px; }
+
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "header" "content" "actions" "status"; gap: 10px; min-height: 0; overflow: hidden; background: #fff; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) .inspection-header { display: grid; gap: 8px; padding: 12px 0; background: #fff; border: 0; border-bottom: 1px solid var(--jr-line); border-radius: 0; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .inspection-header { grid-area: header; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) .inspection-team-copy { min-width: 0; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) .inspection-team-copy strong { overflow: visible; overflow-wrap: anywhere; text-overflow: clip; white-space: normal; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .compact-flow-content { grid-area: content; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(260px, 1fr); align-content: stretch; gap: 14px; min-height: 0; overflow: auto; padding: 0; background: #fff; }
+.judge-v2[data-challenge="2"] .c2-review-score { min-width: 0; }
+.judge-v2[data-challenge="2"] .c2-review-score h2,
+.judge-v2[data-challenge="2"] .c2-review-signature h3 { margin-bottom: 8px; color: var(--jr-ink); font-size: 21px; }
+.judge-v2[data-challenge="2"] .c2-review-facts { display: grid; gap: 0; margin: 0; }
+.judge-v2[data-challenge="2"] .c2-review-facts > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--jr-line); }
+.judge-v2[data-challenge="2"] .c2-review-facts dt { color: var(--jr-ink); font-size: 17px; }
+.judge-v2[data-challenge="2"] .c2-review-facts dd { margin: 0; color: var(--jr-ink); font-size: 17px; font-weight: 700; text-align: right; }
+.judge-v2[data-challenge="2"] .c2-review-facts .deduction { color: var(--jr-danger); }
+.judge-v2[data-challenge="2"] .c2-review-total { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; margin-top: 12px; padding: 12px 16px; color: var(--jr-ink); background: #eaf9fa; border-radius: 10px; }
+.judge-v2[data-challenge="2"] .c2-review-total span { font-size: 22px; font-weight: 800; }
+.judge-v2[data-challenge="2"] .c2-review-total strong { font-size: clamp(32px, 5vw, 44px); line-height: 1; }
+.judge-v2[data-challenge="2"] .c2-review-signature { display: grid; grid-template-rows: auto minmax(240px, 1fr); align-content: start; min-width: 0; }
+.judge-v2[data-challenge="2"] .c2-review-signature > button { display: grid; place-items: center; width: 100%; height: 100%; min-height: 240px; padding: 16px; color: var(--jr-muted); background: #fff; border: 1px solid var(--jr-line); border-radius: 10px; }
+.judge-v2[data-challenge="2"] .c2-review-signature img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.judge-v2[data-challenge="2"] .c2-review-signature .signature-click-placeholder { font-size: 20px; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .flow-actions { grid-area: actions; display: flex; justify-content: space-between; gap: 12px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .flow-actions > button { flex: 0 0 auto; min-width: 120px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .flow-actions > button.secondary { color: var(--jr-ink); background: #d9dee3; border-color: #b7c0c7; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .flow-actions > button:not(.secondary) { color: #fff; background: var(--jr-success); border-color: var(--jr-success); }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > #flowStatus { grid-area: status; min-width: 0; }
+.judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > #flowStatus:empty { display: none; }
+
+@media (orientation: portrait) and (min-width: 561px), (orientation: landscape) and (min-width: 768px) and (min-height: 501px) {
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) { grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "header" "content" "status" "actions"; gap: 8px; }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > #flowStatus:empty { display: none; }
+}
+@media (orientation: portrait) and (min-width: 561px) {
+  .judge-v2[data-challenge="2"].inspection-mode .c2-scoring-content { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content minmax(min-content, 1fr) max-content max-content; grid-template-areas: "ammo" "map" "violations" "totals"; align-content: stretch; gap: 6px; overflow: auto; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-field-stage { justify-self: center; width: 100%; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-field { width: min(100%, 149.873cqh); }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-ammo { min-height: 40px; padding: 6px 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .c1-violations-bar { min-height: 44px; padding: 6px 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-score-totals > span { min-height: 44px; padding: 6px 0; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-score-totals > span:last-child { padding: 6px 0; }
+  .judge-v2[data-challenge="2"] .c2-review-signature img { width: auto; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; }
+}
+@media (orientation: landscape) and (min-width: 768px) and (min-height: 501px) {
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) { grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "header" "content" "status" "actions"; gap: 8px; }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .compact-flow-content { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); align-content: stretch; min-height: 0; overflow: hidden; }
+  .judge-v2[data-challenge="2"] .c2-review-score { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; overflow: hidden; }
+  .judge-v2[data-challenge="2"] .c2-review-facts { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .judge-v2[data-challenge="2"] .c2-review-signature { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; min-height: 0; height: 100%; }
+  .judge-v2[data-challenge="2"] .c2-review-signature > button { height: 100%; min-width: 0; min-height: 0; }
+  .judge-v2[data-challenge="2"] .c2-review-signature img { width: auto; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-scoring-content { grid-template-columns: minmax(0, 2fr) minmax(280px, .7fr); grid-template-rows: max-content max-content minmax(0, 1fr); grid-template-areas: "map ammo" "map violations" "map totals"; align-content: stretch; gap: 8px; overflow: auto; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-field-stage { place-items: start center; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-field { width: min(100%, 149.873cqh); }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-score-totals { align-self: start; }
+}
+
+@media (max-width: 560px), (orientation: landscape) and (max-height: 500px) {
+  .judge-v2[data-challenge="2"] .inspection-team-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto auto; grid-template-areas: "header" "card" "timer" "actions" "status"; overflow-x: hidden; overflow-y: auto; gap: 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer { min-height: 190px; padding: 14px 8px; border: 0; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer > strong { margin: 4px 0 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer-actions button { min-width: 0; min-height: 44px; padding-inline: 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-actions button { min-width: 0; min-height: 44px; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-scoring-content { grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content max-content max-content max-content; grid-template-areas: "ammo" "map" "violations" "totals"; align-content: start; overflow-x: hidden; overflow-y: auto; gap: 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-field-stage { width: 100%; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-field { width: min(100%, 149.873cqh); }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) { gap: 8px; }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .compact-flow-content { grid-auto-rows: auto; align-content: start; gap: 10px; }
+  .judge-v2[data-challenge="2"] .c2-review-facts dt,
+  .judge-v2[data-challenge="2"] .c2-review-facts dd { font-size: 15px; }
+  .judge-v2[data-challenge="2"] .c2-review-total { min-height: 60px; padding: 10px; }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) > .flow-actions > button { min-width: 0; min-height: 44px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-review-content) { overflow-y: auto; gap: 8px; }
+  .judge-v2[data-challenge="2"] .c2-review-signature { grid-template-rows: auto minmax(140px, 1fr); }
+  .judge-v2[data-challenge="2"] .c2-review-signature > button { min-height: 140px; }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  .judge-v2[data-challenge="2"] .summary-flow-layout:has(.c2-review-content) { grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "content" "navigation"; gap: 8px; overflow: clip; }
+  .judge-v2[data-challenge="2"] .summary-flow-layout:has(.c2-review-content) > .compact-flow-content { grid-area: content; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(44px, 1fr) auto; align-content: stretch; overflow-x: clip; overflow-y: auto; }
+  .judge-v2[data-challenge="2"] .summary-flow-layout:has(.c2-review-content) > .flow-actions { grid-area: navigation; }
+  .judge-v2[data-challenge="2"] .summary-flow-layout:has(.c2-review-content) .c2-review-signature { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; min-height: 0; }
+  .judge-v2[data-challenge="2"] .summary-flow-layout:has(.c2-review-content) .c2-review-signature > button { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; min-height: 44px; padding: 4px; }
+  .judge-v2[data-challenge="2"] .summary-flow-layout:has(.c2-review-content) .c2-review-signature img { width: auto; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer-actions { flex-wrap: nowrap; gap: 8px; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer-actions button { flex: 0 1 clamp(84px, 27vw, 112px); width: clamp(84px, 27vw, 112px); height: 48px; min-width: 44px; min-height: 48px; padding-inline: 8px; font-size: 16px; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-actions button { width: auto; height: 48px; min-width: 76px; min-height: 48px; font-size: 16px; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-layout { grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "content" "actions"; align-content: stretch; overflow: hidden; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-content { grid-area: content; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(min-content, 1fr) auto; grid-template-areas: "header" "card" "timer" "status"; align-content: stretch; gap: 8px; height: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-content > .inspection-header { grid-area: header; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-content > .inspection-card { grid-area: card; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-content > .inspection-timer { grid-area: timer; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-content > #flowStatus:empty { display: none; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-layout > .inspection-actions { grid-area: actions; align-self: end; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer > strong { font-size: clamp(76px, min(25vw, 14dvh), 122px); }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-card { gap: 0; padding: 0; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer > strong { font-size: clamp(56px, 16vw, 88px); }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-scoring-content { grid-template-columns: minmax(214px, .75fr) minmax(0, 1.25fr); grid-template-rows: max-content max-content max-content; grid-template-areas: "map ammo" "map violations" "map totals"; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-field-stage { place-items: start center; }
+}
+
+.judge-v2[data-challenge="2"] .inspection-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "header header" "timer card" ". actions" ". status"; align-content: start; gap: 12px; min-height: 0; overflow: hidden; background: #fff; }
+.judge-v2[data-challenge="2"] .inspection-layout .inspection-header { grid-area: header; padding: 12px 0; background: #fff; border: 0; border-bottom: 1px solid var(--jr-line); border-radius: 0; }
+.judge-v2[data-challenge="2"] .inspection-team-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; min-width: 0; }
+.judge-v2[data-challenge="2"] .inspection-team-order { display: grid; place-items: center; width: 44px; height: 44px; color: var(--jr-c1-accent); background: #e8edf0; border-radius: 50%; font-size: 22px; font-weight: 800; }
+.judge-v2[data-challenge="2"] .inspection-team-copy { display: grid; gap: 3px; min-width: 0; }
+.judge-v2[data-challenge="2"] .inspection-team-copy strong { overflow: hidden; color: var(--jr-ink); font-size: clamp(18px, 2.4vw, 26px); text-overflow: ellipsis; white-space: nowrap; }
+.judge-v2[data-challenge="2"] .inspection-team-copy span { color: #5f6d75; font-size: 15px; }
+.judge-v2[data-challenge="2"] .skip-team-button { display: grid; place-items: center; width: 46px; min-width: 46px; height: 46px; min-height: 46px; padding: 0; color: #fff; background: var(--jr-danger); border: 0; border-radius: 50%; font-size: 30px; line-height: 1; }
+.judge-v2[data-challenge="2"] .inspection-card { grid-area: card; display: grid; align-content: start; gap: 0; min-width: 0; padding: 8px 0; background: #fff; border: 0; border-radius: 0; }
+.judge-v2[data-challenge="2"] .inspection-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 0; padding: 18px 0; border-bottom: 1px solid var(--jr-line); }
+.judge-v2[data-challenge="2"] .inspection-copy { min-width: 0; }
+.judge-v2[data-challenge="2"] .inspection-copy h3 { color: var(--jr-ink); font-size: clamp(18px, 2.2vw, 24px); }
+.judge-v2[data-challenge="2"] .inspection-copy p { margin-top: 3px; color: #66737a; font-size: 16px; }
+.judge-v2[data-challenge="2"] .inspection-row.c2-transport-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; column-gap: 16px; }
+.judge-v2[data-challenge="2"] .c2-transport-count-group { display: grid; justify-items: center; gap: 4px; min-width: 0; text-align: center; }
+.judge-v2[data-challenge="2"] .c2-transport-count { color: var(--jr-ink); font-size: clamp(48px, 5vw, 56px); font-weight: 800; line-height: 1; }
+.judge-v2[data-challenge="2"] .weight-input { display: flex; align-items: center; gap: 8px; }
+.judge-v2[data-challenge="2"] .weight-input input { width: 150px; min-height: 48px; padding: 8px 12px; color: var(--jr-ink); background: #fff; border: 1px solid #b9c4c8; border-radius: 9px; font-size: 20px; text-align: right; }
+.judge-v2[data-challenge="2"] .weight-input span { color: var(--jr-ink); font-size: 20px; font-weight: 700; }
+.judge-v2[data-challenge="2"] .inspection-timer { container-type: inline-size; grid-area: timer; display: grid; align-content: center; justify-items: center; min-width: 0; padding: 24px; background: transparent; border: 0; border-right: 1px solid var(--jr-line); box-shadow: none; text-align: center; }
+.judge-v2[data-challenge="2"] .inspection-timer > span { color: #5f6d75; font-size: 18px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.judge-v2[data-challenge="2"] .inspection-timer > strong { margin: 8px 0 18px; color: var(--jr-ink); font-size: clamp(72px, 30cqw, 220px); line-height: .95; }
+.judge-v2[data-challenge="2"] .inspection-timer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.judge-v2[data-challenge="2"] .inspection-timer-actions button { min-width: 104px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .inspection-timer-actions .timer-start { color: #fff; background: var(--jr-success); border-color: var(--jr-success); }
+.judge-v2[data-challenge="2"] .inspection-actions { grid-area: actions; display: flex; justify-content: space-between; gap: 12px; }
+.judge-v2[data-challenge="2"] .inspection-actions button { min-width: 120px; min-height: 48px; }
+.judge-v2[data-challenge="2"] .inspection-actions button:not(.secondary) { color: #fff; background: var(--jr-success); border-color: var(--jr-success); }
+.judge-v2[data-challenge="2"] .inspection-layout #flowStatus { grid-area: status; align-self: center; min-width: 0; }
+
+@media (orientation: portrait) and (min-width: 561px) {
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-layout { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "header" "card" "timer" "actions" "status"; gap: 10px; overflow: auto; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-timer { border: 0; }
+  .judge-v2[data-challenge="2"].inspection-mode .inspection-card { gap: 0; padding: 0; }
+}
+
+/* C2 Scoring on smartphone portrait: compact fixed rows, flexible map row, and a dedicated viewport-bottom action row. */
+@media (max-width: 560px) and (orientation: portrait) {
+  .judge-v2[data-challenge="2"] .flow-screen:has(.c2-scoring-content) { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) { grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 6px; }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content):has(> #flowStatus:empty) { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "header" "content" "actions"; }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) .inspection-header { padding: 6px 0; }
+  .judge-v2[data-challenge="2"] .compact-flow-layout:has(.c2-scoring-content) > #flowStatus:empty { display: none; }
+  .judge-v2[data-challenge="2"].inspection-mode .c2-scoring-content { height: 100%; container-type: normal; grid-template-rows: max-content minmax(min-content, 1fr) max-content max-content; align-content: stretch; gap: 6px; }
+  .judge-v2[data-challenge="2"] .c2-ammo { min-height: 40px; padding: 6px 8px; }
+  .judge-v2[data-challenge="2"] .c1-violations-bar { min-height: 42px; padding: 6px 8px; }
+  .judge-v2[data-challenge="2"] .c2-score-totals > span { min-height: 40px; padding: 6px 0; }
+  .judge-v2[data-challenge="2"] .c2-score-totals > span:last-child { min-height: 56px; padding: 8px 0; }
+}

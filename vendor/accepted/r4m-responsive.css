@@ -1,0 +1,629 @@
+/* Shared R4M judge responsiveness.  This layer changes layout only; scoring
+   values, input names, draft payloads and submission gates remain in app.js. */
+
+:root {
+  --r4m-safe-top: env(safe-area-inset-top, 0px);
+  --r4m-safe-right: env(safe-area-inset-right, 0px);
+  --r4m-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --r4m-safe-left: env(safe-area-inset-left, 0px);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  min-width: 0;
+}
+
+button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.page {
+  width: 100%;
+  max-width: 100%;
+  padding-left: max(10px, var(--r4m-safe-left));
+  padding-right: max(10px, var(--r4m-safe-right));
+}
+
+.scoring-page {
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: max(12px, var(--r4m-safe-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.score-header,
+.team-grid,
+.score-toolbar,
+.mission-grid,
+.mission-card,
+.modal,
+.modal header,
+.modal footer,
+.normal-summary-panel,
+.penalty-panel,
+.score-confirm-popup,
+.score-confirm-grid,
+.summary-card-grid {
+  min-width: 0;
+}
+
+.team-grid {
+  width: 100%;
+}
+
+.mission-card {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mission-card img,
+.modal img,
+.score-confirm-popup img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.mission-title,
+.mission-title-long,
+.control-title,
+.summary-mission-copy,
+.summary-mission-copy span,
+.summary-mission-details span,
+.score-confirm-row span,
+.workflow-status {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Every mission modal gets one scrollable content region and a footer that
+   stays in the grid flow.  This removes the fixed-row/overflow combinations
+   that caused landscape overlap and clipped controls. */
+.modal[class*="mission-"] {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-top: var(--r4m-safe-top);
+  padding-right: var(--r4m-safe-right);
+  padding-bottom: var(--r4m-safe-bottom);
+  padding-left: var(--r4m-safe-left);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.modal[class*="mission-"] header,
+.modal[class*="mission-"] footer {
+  width: 100%;
+  min-height: 0;
+  padding-left: clamp(10px, 4vw, 56px);
+  padding-right: clamp(10px, 4vw, 56px);
+  flex-wrap: wrap;
+}
+
+.modal[class*="mission-"] header {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.modal[class*="mission-"] footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+  padding-bottom: max(10px, var(--r4m-safe-bottom));
+}
+
+.modal[class*="mission-"] header > *,
+.modal[class*="mission-"] footer > * {
+  min-width: 0;
+}
+
+.modal[class*="mission-"] #modalBody {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: clamp(10px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: auto !important;
+  align-content: start;
+  justify-items: stretch !important;
+  gap: clamp(10px, 1.5vw, 18px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal[class*="mission-"] #modalBody > *,
+.modal[class*="mission-"] .control-card,
+.modal[class*="mission-"] .control-body,
+.modal[class*="mission-"] [class*="-choice-body"],
+.modal[class*="mission-"] [class*="-control-body"],
+.modal[class*="mission-"] [class*="-control-images"],
+.modal[class*="mission-"] [class*="-score-breakdown"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.modal[class*="mission-"] .control-card {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.modal[class*="mission-"] [class*="-choice-body"],
+.modal[class*="mission-"] [class*="-control-body"],
+.modal[class*="mission-"] [class*="-control-images"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+}
+
+.modal[class*="mission-"] [class*="-number-choices"],
+.modal[class*="mission-"] [class*="-number-buttons"],
+.modal[class*="mission-"] [class*="-toggle-buttons"],
+.modal[class*="mission-"] .segments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.modal[class*="mission-"] [class*="-number-choices"] button,
+.modal[class*="mission-"] [class*="-number-buttons"] button,
+.modal[class*="mission-"] [class*="-toggle-buttons"] button,
+.modal[class*="mission-"] .segments button {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 10px;
+}
+
+.modal[class*="mission-"] [class*="-score-breakdown"],
+.modal[class*="mission-"] .score-breakdown,
+.modal[class*="mission-"] .m2-summary {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.modal[class*="mission-"] [class*="-score-breakdown"] div,
+.modal[class*="mission-"] .score-breakdown div,
+.modal[class*="mission-"] .m2-summary div {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 10px;
+  min-width: 0;
+}
+
+.modal[class*="mission-"] [class*="-area-image"],
+.modal[class*="mission-"] [class*="-scene-image"],
+.modal[class*="mission-"] [class*="-item-image"],
+.modal[class*="mission-"] [class*="-control-image"],
+.modal[class*="mission-"] [class*="-battery-image"],
+.modal[class*="mission-"] [class*="-carton-image"],
+.modal[class*="mission-"] [class*="-bike-image"] {
+  width: auto;
+  max-width: 100%;
+  max-height: min(28dvh, 260px);
+  object-fit: contain;
+  transform: none;
+}
+
+.score-overlay {
+  width: 100%;
+  max-width: 100%;
+  padding-top: max(8px, var(--r4m-safe-top));
+  padding-right: max(8px, var(--r4m-safe-right));
+  padding-bottom: max(8px, var(--r4m-safe-bottom));
+  padding-left: max(8px, var(--r4m-safe-left));
+}
+
+.normal-summary-panel,
+.penalty-panel {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - var(--r4m-safe-top) - var(--r4m-safe-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.normal-summary-panel .score-confirm-body {
+  min-height: 0;
+  overflow: auto !important;
+  overscroll-behavior: contain;
+}
+
+.normal-summary-panel .summary-card-grid {
+  height: auto !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: auto !important;
+  align-items: start;
+}
+
+.normal-summary-panel .summary-mission-card,
+.normal-summary-panel .summary-penalty-card {
+  min-height: 0;
+  height: auto;
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+.normal-summary-panel .summary-penalty-card {
+  grid-column: span 2 !important;
+}
+
+.normal-summary-panel .summary-mission-details span,
+.normal-summary-panel .summary-penalty-list span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.summary-card-grid,
+.score-confirm-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  min-width: 0;
+}
+
+.summary-time-editor:not(.dashboard-summary-time-editor),
+.completion-time-fields {
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(56px, 88px));
+  min-width: 0;
+}
+
+.score-signature,
+.score-signature canvas {
+  width: 100%;
+  max-width: 100%;
+}
+
+.score-confirm-popup {
+  width: min(760px, 100%);
+  max-width: 100%;
+  max-height: calc(100dvh - var(--r4m-safe-top) - var(--r4m-safe-bottom) - 16px);
+  padding-bottom: max(14px, var(--r4m-safe-bottom));
+  overflow: auto;
+}
+
+@media (max-width: 980px) {
+  .score-header,
+  .team-grid {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .team-grid .info-cell {
+    min-height: 0 !important;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .topbar > * {
+    min-width: 0;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .mission-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(180px, auto) !important;
+  }
+
+  .modal[class*="mission-"] #modalBody {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start !important;
+  }
+
+  .modal[class*="mission-"] #modalBody > * {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0;
+    flex: 0 0 auto;
+  }
+
+  .modal[class*="mission-"] #modalBody img {
+    max-width: 100%;
+    max-height: min(28dvh, 260px);
+    object-fit: contain;
+  }
+
+  .normal-summary-panel .summary-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .normal-summary-panel .summary-penalty-card {
+    grid-column: span 2 !important;
+  }
+
+  .penalty-control {
+    grid-template-columns: minmax(0, 1fr) 60px 72px 60px 64px !important;
+    gap: 8px;
+  }
+
+  .penalty-toggle {
+    grid-template-columns: minmax(0, 1fr) minmax(96px, 1fr) minmax(96px, 1fr) 64px !important;
+    gap: 8px;
+  }
+
+  .penalty-control span,
+  .penalty-toggle span {
+    font-size: clamp(17px, 2.8vw, 24px);
+  }
+
+  .penalty-control small {
+    font-size: clamp(14px, 2.2vw, 19px);
+  }
+
+  .mission-m2 {
+    grid-column: span 2 !important;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 1366px) {
+  .modal[class*="mission-"] #modalBody {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start !important;
+  }
+
+  .modal[class*="mission-"] #modalBody > * {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0;
+    flex: 0 0 auto;
+  }
+
+  .modal[class*="mission-"] #modalBody img {
+    width: auto;
+    max-width: 100%;
+    max-height: min(28dvh, 260px);
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  .modal.mission-m2-modal #modalBody {
+    gap: 14px;
+  }
+
+  .modal.mission-m2-modal #modalBody > * {
+    flex: 0 0 auto;
+  }
+
+  .modal.mission-m2-modal .m2-area-panel {
+    height: min(28dvh, 260px) !important;
+    max-height: 260px;
+    overflow: hidden;
+  }
+
+  .modal.mission-m2-modal .m2-area-panel img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 260px !important;
+    object-fit: contain;
+  }
+
+  .modal.mission-m2-modal .m2-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .modal.mission-m2-modal .m2-feed-row {
+    height: auto !important;
+    min-height: 0;
+    grid-template-rows: auto auto !important;
+  }
+
+  .modal.mission-m2-modal .m2-feed-body {
+    grid-template-columns: minmax(58px, 82px) minmax(0, 1fr) !important;
+    min-width: 0;
+  }
+
+  .modal.mission-m2-modal .m2-feed-number-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)) !important;
+    width: 100%;
+  }
+
+  .modal.mission-m2-modal .m2-feed-number-buttons button {
+    width: 100% !important;
+    min-height: 56px;
+  }
+}
+
+@media (max-width: 620px) {
+  .team-grid,
+  .mission-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .judge-team-table {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .judge-team-table thead {
+    display: none;
+  }
+
+  .judge-team-table tbody,
+  .judge-team-table tr {
+    display: grid;
+    width: 100%;
+  }
+
+  .judge-team-table tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line, #d6d6d6);
+  }
+
+  .judge-team-table td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .judge-team-table td::before {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .judge-team-table td:nth-child(1)::before { content: "Order"; }
+  .judge-team-table td:nth-child(2)::before { content: "Field"; }
+  .judge-team-table td:nth-child(3)::before { content: "Table"; }
+  .judge-team-table td:nth-child(4)::before { content: "Team"; }
+  .judge-team-table td:nth-child(5)::before { content: "Name"; }
+  .judge-team-table td:nth-child(6)::before { content: "Category"; }
+  .judge-team-table td:nth-child(7) {
+    grid-column: 1 / -1;
+  }
+
+  .judge-team-table .judge-team-actions,
+  .judge-team-table .judge-team-actions button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .mission-card[class*="mission-m"] {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .modal[class*="mission-"] footer {
+    grid-template-columns: 1fr;
+  }
+
+  .modal[class*="mission-"] #modalBody {
+    padding: 10px;
+    grid-template-rows: none !important;
+    grid-auto-rows: auto !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start !important;
+  }
+
+  .modal[class*="mission-"] #modalBody > * {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto;
+  }
+
+  .modal[class*="mission-"] #modalBody .m1-area-panel {
+    height: auto !important;
+    max-height: 160px !important;
+    overflow: hidden;
+  }
+
+  .modal[class*="mission-"] #modalBody .m1-area-panel img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 160px !important;
+    object-fit: contain;
+  }
+
+  .modal[class*="mission-"] #modalBody .m1-choice-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+  }
+
+  .modal[class*="mission-"] [class*="-choice-body"],
+  .modal[class*="mission-"] [class*="-control-body"],
+  .modal[class*="mission-"] [class*="-control-images"] {
+    grid-template-columns: 1fr;
+  }
+
+  .modal[class*="mission-"] [class*="-number-choices"],
+  .modal[class*="mission-"] [class*="-number-buttons"],
+  .modal[class*="mission-"] [class*="-toggle-buttons"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .summary-time-editor:not(.dashboard-summary-time-editor),
+  .completion-time-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .normal-summary-panel .summary-card-grid,
+  .normal-summary-panel .summary-penalty-list,
+  .penalty-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .normal-summary-panel .summary-penalty-card {
+    grid-column: auto !important;
+  }
+
+  .normal-summary-panel .summary-time-editor:not(.dashboard-summary-time-editor) {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(56px, 1fr));
+  }
+
+  .normal-summary-panel .summary-submit-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 900px) {
+  .scoring-page {
+    padding-top: max(6px, var(--r4m-safe-top));
+  }
+
+  .mission-card {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .mission-grid {
+    grid-auto-rows: minmax(150px, auto);
+  }
+
+  .mission-card img {
+    max-height: 22dvh;
+  }
+}

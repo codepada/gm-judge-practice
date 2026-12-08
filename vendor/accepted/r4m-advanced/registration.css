@@ -1,0 +1,22 @@
+/* Registration variants reuse the existing Team Number space; World without School stays unchanged. */
+.r4m-registration-school {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+/* Only the three registration tracks share their existing 32%; control tracks keep their widths. */
+.r4m-advanced-team-table.r4m-registration-mixed .col-team-name { width: 12%; }
+.r4m-advanced-team-table.r4m-registration-mixed .col-team-number { width: 10%; }
+.r4m-advanced-team-table .col-school-name { width: 10%; }
+.r4m-advanced-team-table.r4m-registration-mixed .judge-team-number {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.team-grid .info-cell.r4m-registration-header-cell .info-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-grid .info-cell.r4m-registration-header-cell[hidden] { display: none; }
+.team-grid.r4m-registration-no-identity .team-name-cell { grid-column: 3 / -1; }

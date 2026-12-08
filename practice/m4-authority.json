@@ -1,0 +1,8 @@
+{
+  "desktopCommit": "1ec49a246b6eea05ac3ea51acca650b403a02a1f",
+  "m4ScoringModelRevision": 2,
+  "scorerSha256": "663365cbb2df70ce812976a018ac4c89995112fc38c54699cb63485e4db7cd71",
+  "correctionSha256": "8878ca89095d8cd925c1cf4d8d1339baccc993916a6c69a13aeba54bcffaed22",
+  "source": "Accepted Desktop V1.0.4 browser implementation",
+  "limitation": "Overload uses entered qualifying passenger counts only; additional unentered passengers cannot be represented."
+}

@@ -1,0 +1,4978 @@
+* {
+  box-sizing: border-box;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --ink: #09234a;
+  --muted: #63758c;
+  --line: #d7e7f5;
+  --page: #f7fbff;
+  --panel: #ffffff;
+  --navy: #0a3159;
+  --blue: #1285e8;
+  --blue-deep: #066bd3;
+  --green: #159257;
+  --amber: #f4a400;
+  --red: #df2f3f;
+  --soft-blue: #e8f3ff;
+  --soft-green: #e8f7ef;
+  --soft-amber: #fff4d6;
+  --soft-red: #ffebee;
+  --jr-header-cyan: #5febef;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+/* Jr.Science owns the viewport on tablet Safari.  Keep the document itself
+   stationary so pull-down gestures cannot move the application; descendants
+   with intentional overflow (team list and inspection content) remain the
+   touch scroll regions. */
+html:has(body.judge-v2-body) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
+  background:
+    linear-gradient(180deg, #edf7ff 0, var(--page) 210px),
+    var(--page);
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body.judge-v2-body {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.judge-v2-body > #app {
+  height: 100%;
+  min-height: 0;
+}
+
+body.inspection-locked {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 9999px;
+  padding: 0 16px;
+  color: #fff;
+  background: var(--blue);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+}
+
+textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.app-shell {
+  width: min(480px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #ffffff 0, var(--page) 190px);
+}
+
+.app-shell.inspection-mode {
+  width: min(760px, 100%);
+  height: var(--flow-height, 100dvh);
+  transform: translateY(var(--flow-offset, 0px));
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.app-shell:has(> #teamScreen:not([hidden])) {
+  width: 100%;
+  border-inline: 0;
+}
+
+.screen {
+  padding: 12px 12px calc(18px + env(safe-area-inset-bottom));
+}
+
+.top-stack {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.inspection-mode .top-stack {
+  position: static;
+}
+
+.app-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: calc(9px + env(safe-area-inset-top)) 12px 11px;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(8, 42, 79, .98), rgba(10, 64, 102, .96)),
+    url("/assets/backgrounds/admin/jrscience_bg.png") center / cover;
+  border-bottom: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 8px 18px rgba(9, 35, 74, .18);
+}
+
+.app-shell[data-challenge="2"] .app-header {
+  background: #0b8fa8;
+}
+
+.app-shell[data-challenge="selection"] .app-header {
+  background: #30434b;
+}
+
+.competition-options {
+  display: grid;
+  gap: 18px;
+  padding: 20px 0;
+}
+
+.competition-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 136px;
+  padding: 22px 26px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--soft-blue);
+  border: 1px solid #b3d5f6;
+}
+
+.competition-option[data-challenge="2"] {
+  background: var(--soft-green);
+  border-color: #a8d6bb;
+}
+
+.competition-number {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--blue-deep);
+  font-size: 22px;
+}
+
+.competition-option[data-challenge="2"] .competition-number {
+  background: #117647;
+}
+
+.competition-option-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.competition-option-copy strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.competition-option-copy > span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.competition-option-copy small {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.team-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.team-navigation h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.team-navigation button {
+  min-height: 40px;
+}
+
+.team-navigation #teamHomeBtn {
+  display: none;
+}
+
+.round-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #a8d6bb;
+  color: #0e6544;
+  font-size: 14px;
+}
+
+.round-confirmation button {
+  flex-shrink: 0;
+  background: #117647;
+}
+
+.brand {
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.brand img {
+  width: 62px;
+  height: 54px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .22));
+}
+
+.brand > div {
+  min-width: 0;
+}
+
+@media (max-width: 360px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .app-header .brand h1 {
+    font-size: 20px;
+  }
+}
+
+.brand p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 900;
+  color: #b9e4ff;
+  text-transform: uppercase;
+}
+
+.brand h1 {
+  margin: 1px 0 0;
+  font-size: 25px;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.brand small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, .88);
+  font-size: 12px;
+  font-weight: 850;
+  white-space: normal;
+}
+
+.session {
+  display: grid;
+  gap: 5px;
+  justify-items: end;
+  min-width: 0;
+}
+
+.session-status {
+  margin: 0;
+  padding: 8px 12px;
+  color: #991b1b;
+  background: #fef2f2;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.session span {
+  max-width: min(42vw, 320px);
+  overflow: visible;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: right;
+  white-space: normal;
+}
+
+.session button,
+.header-back {
+  min-height: 34px;
+  padding: 0 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.header-back {
+  grid-column: 1;
+}
+
+.challenge-head,
+.progress-block,
+.search-box,
+.flow-panel,
+.summary-panel,
+.violation-row,
+.score-row,
+.team-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(16, 33, 61, .08);
+}
+
+.challenge-head {
+  position: relative;
+  display: grid;
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  padding: 14px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--blue-deep);
+  border-color: rgba(18, 133, 232, .3);
+}
+
+.challenge-head[data-challenge="2"] {
+  background: #117647;
+  border-color: #117647;
+}
+
+.challenge-heading {
+  display: block;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-right: 72px;
+}
+
+.challenge-head::after {
+  content: attr(data-challenge);
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, .82);
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .28);
+  font-size: 28px;
+  font-weight: 950;
+}
+
+.flow-kicker {
+  margin: 0;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.challenge-head #activeChallengeTitle {
+  display: block;
+  margin: 0 0 7px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.challenge-heading > span {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #08385d;
+  background: rgba(255, 255, 255, .84);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.phase-note {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, .92);
+  background: rgba(6, 38, 72, .28);
+  border: 1px solid rgba(255, 255, 255, .2);
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: none;
+}
+
+.progress-block {
+  margin-top: 10px;
+  padding: 12px;
+  background: #fff;
+  border-color: #deedf9;
+  box-shadow: 0 6px 16px rgba(9, 35, 74, .06);
+}
+
+.top-progress {
+  margin-top: 0;
+  padding: 9px 12px 10px;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: 0 10px 20px rgba(9, 35, 74, .1);
+}
+
+.progress-block > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.progress-block strong {
+  color: var(--ink);
+}
+
+.progress-track {
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dcecf8;
+}
+
+.progress-track span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+}
+
+.search-box {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 10px;
+  color: var(--muted);
+  background: #fafdff;
+  border-color: #deedf9;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.search-box input {
+  font-size: 16px;
+  text-transform: none;
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.team-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 8px;
+  padding: 9px;
+  overflow: hidden;
+  background: #fff;
+  border-color: #dfe8f0;
+  box-shadow: none;
+}
+
+.team-order {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #17345f;
+  background: #f0f4f8;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.team-main {
+  position: relative;
+  min-width: 0;
+}
+
+.team-topline {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.team-topline strong {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 950;
+}
+
+.team-topline span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 9px;
+  row-gap: 3px;
+  margin-top: 6px;
+}
+
+.team-details div,
+.identity-grid div,
+.mini-stat {
+  min-width: 0;
+}
+
+.identity-grid div,
+.mini-stat {
+  padding: 8px;
+  border-radius: 8px;
+  background: #f3f8fc;
+}
+
+.team-details span,
+.identity-grid span,
+.mini-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.team-details b,
+.identity-grid b,
+.mini-stat b {
+  display: block;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.team-status-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid #edf2f6;
+}
+
+.team-status-line span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.inspection-chip {
+  display: inline-grid;
+  min-height: 24px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: #39495b;
+  background: #f0f3f6;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.inspection-chip.ok {
+  color: #0b6b3d;
+  background: var(--soft-green);
+}
+
+.inspection-chip.warn {
+  color: #8a5a00;
+  background: var(--soft-amber);
+}
+
+.inspection-chip.bad {
+  color: #af1e2d;
+  background: var(--soft-red);
+}
+
+.team-transport-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.team-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.team-actions.split {
+  grid-template-columns: 1fr 1fr;
+}
+
+.team-actions button.secondary {
+  color: var(--ink);
+  background: #edf4fb;
+}
+
+.team-actions button.edit-button {
+  color: #fff;
+  background: var(--red);
+}
+
+.team-actions button {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  font-size: 13px;
+}
+
+.status-line {
+  min-height: 20px;
+  margin: 12px 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.status-line.ok {
+  color: var(--green);
+}
+
+.status-line.error {
+  color: var(--red);
+}
+
+.flow-screen {
+  display: grid;
+  gap: 10px;
+}
+
+.inspection-mode .flow-screen {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+}
+
+.inspection-page {
+  gap: 0;
+}
+
+.compact-flow-page {
+  gap: 0;
+}
+
+.inspection-layout {
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  /* Reserve the status row so error text cannot move the navigation buttons. */
+  grid-template-rows: auto auto minmax(0, 1fr) auto 40px;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.compact-flow-layout {
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  /* Keep Back/Next anchored while status text changes between screens. */
+  grid-template-rows: auto minmax(0, 1fr) auto 40px;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.compact-flow-content {
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+}
+
+.compact-flow-layout > .flow-actions {
+  position: relative;
+  z-index: 2;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  background: var(--page);
+}
+
+.flow-screen > .inspection-layout > .status-line,
+.flow-screen > .compact-flow-layout > .status-line {
+  box-sizing: border-box;
+  height: 40px;
+  min-height: 40px;
+  margin: 0 2px;
+  overflow-y: auto;
+}
+
+.flow-actions button {
+  min-height: 44px;
+}
+
+.inspection-mode .status-line {
+  margin: 0 2px;
+}
+
+.inspection-mode .status-line:empty {
+  display: none;
+}
+
+.compact-flow-content .flow-panel,
+.compact-flow-content .summary-panel,
+.compact-flow-content .live-summary,
+.compact-flow-content .score-summary {
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.compact-flow-content .summary-panel {
+  background: #fff;
+}
+
+.compact-flow-content .violations-panel {
+  align-self: start;
+  align-content: start;
+}
+
+.compact-flow-content .action-row:last-child {
+  align-self: end;
+  margin-top: auto;
+}
+
+.compact-flow-content h3 {
+  margin-bottom: 7px;
+  font-size: 15px;
+}
+
+.compact-flow-content .violation-list {
+  gap: 6px;
+}
+
+.compact-flow-content .live-summary-inline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 10px;
+  background: #fff8e7;
+}
+
+.compact-flow-content .live-summary-inline .summary-row {
+  padding: 0;
+  border-bottom: 0;
+}
+
+.compact-flow-content .violation-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+}
+
+.compact-flow-content .violation-row h3 {
+  font-size: 13px;
+}
+
+.compact-flow-content .violation-counters {
+  gap: 5px;
+}
+
+.compact-flow-content .counter-line {
+  grid-template-columns: 36px 36px 36px;
+  gap: 5px;
+}
+
+.compact-flow-content .counter-line span {
+  font-size: 11px;
+}
+
+.compact-flow-content .counter-line strong,
+.compact-flow-content .counter-line button {
+  min-height: 32px;
+  font-size: 17px;
+}
+
+.compact-flow-content textarea {
+  grid-column: 1 / -1;
+  min-height: 38px;
+  height: 52px;
+  resize: none;
+  font-size: 16px;
+  padding: 7px 9px;
+}
+
+.compact-flow-content .summary-row {
+  padding: 5px 0;
+}
+
+.compact-flow-content .summary-row span {
+  font-size: 12px;
+}
+
+.compact-flow-content .summary-row strong {
+  font-size: 14px;
+}
+
+.compact-flow-content .number-grid {
+  gap: 6px;
+}
+
+.compact-flow-content .number-grid button {
+  min-height: 43px;
+  font-size: 17px;
+}
+
+.compact-flow-content:has(.c1-scoring-panel) {
+  align-content: start;
+}
+
+.compact-flow-content.c2-scoring-content {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-content: stretch;
+  overflow: hidden;
+}
+
+.c2-ammo,
+.c2-score-totals {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.c2-ammo b {
+  font-size: 16px;
+}
+
+.c2-ammo span {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.c2-score-totals {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.c2-score-totals span {
+  display: grid;
+  gap: 2px;
+}
+
+.c2-score-totals span:last-child {
+  text-align: right;
+}
+
+.c2-score-totals strong {
+  font-size: 18px;
+}
+
+.c2-score-totals .pair-bonus {
+  text-align: center;
+  color: #117647;
+}
+
+.c2-review-bonus {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  color: #117647;
+  font-size: 13px;
+}
+
+.c2-field-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+}
+
+.c2-field {
+  position: relative;
+  width: min(100cqw, 149.873cqh);
+  aspect-ratio: 1181 / 788;
+}
+
+.c2-field img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.c2-position {
+  position: absolute;
+  left: calc(var(--col) * 100% / 9);
+  top: calc(var(--row) * 100% / 3);
+  width: calc(100% / 9);
+  height: calc(100% / 3);
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 0;
+  background: transparent;
+}
+
+.judge-v2 .c2-position {
+  background-color: transparent;
+}
+
+.c2-position span {
+  position: absolute;
+  right: 1px;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  font-size: 14px;
+}
+
+.c2-position.selected {
+  border: 2px solid #ffdb39;
+}
+
+.c2-position.selected span {
+  background: #ffdb39;
+}
+
+/* The control is an invisible hit area over the printed field image.  Keep
+   every interaction state transparent so a selected position never paints
+   over the animal/card artwork. */
+.c2-position,
+.c2-position:hover,
+.c2-position:active,
+.c2-position:focus,
+.c2-position:focus-visible,
+.c2-position.selected,
+.c2-position.selected:hover,
+.c2-position.selected:active,
+.c2-position.selected:focus,
+.c2-position.selected:focus-visible {
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.c2-position:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: -3px;
+}
+
+.c2-position-dialog {
+  width: min(360px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.c2-position-dialog::backdrop {
+  background: rgba(0, 0, 0, .4);
+}
+
+.c2-position-dialog h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.c2-position-dialog p {
+  font-size: 13px;
+}
+
+.c2-count-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.c2-count-options [aria-pressed="true"] {
+  background: #117647;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.c2-position-dialog > [data-close] {
+  display: block;
+  margin: 0 auto;
+}
+
+.c2-legacy {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 13px;
+}
+
+.c2-position-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  font-size: 11px;
+}
+
+.c1-scoring-panel {
+  grid-column: 1 / -1;
+}
+
+.compact-flow-content .projectile-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.compact-flow-content .c1-score-summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+}
+
+.c1-score-summary .summary-row {
+  border-bottom: 0;
+  gap: 6px;
+}
+
+.c1-score-summary .summary-row strong {
+  white-space: nowrap;
+}
+
+.c1-violations-bar {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px auto 12px;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 5px 12px;
+  border: 1px solid #f3c5ca;
+  background: var(--soft-red);
+  color: #9b2230;
+  text-align: left;
+  font-size: 13px;
+}
+
+.c1-warning-count {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: white;
+}
+
+.c1-violations-bar b {
+  white-space: nowrap;
+}
+
+.c1-violations-arrow {
+  text-align: right;
+}
+
+.c1-violations-dialog[open] {
+  position: fixed;
+  top: var(--flow-offset, 0px);
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: min(640px, 100%);
+  height: var(--flow-height, 100dvh);
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  overflow: hidden;
+}
+
+.c1-violations-dialog::backdrop {
+  background: rgba(20, 25, 30, .45);
+}
+
+.c1-violations-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f3c5ca;
+}
+
+.c1-violations-header h2 {
+  margin: 0;
+  color: #9b2230;
+  font-size: 18px;
+}
+
+.c1-violations-close {
+  width: min(200px, 100%);
+  min-height: 48px;
+  padding: 0 12px;
+  background: var(--soft-red);
+  color: #9b2230;
+  font-size: 14px;
+}
+
+.c1-violations-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  border-top: 1px solid #f3c5ca;
+  background: #fff;
+}
+
+.c1-violations-close span {
+  margin-right: 4px;
+  font-size: 20px;
+}
+
+.c1-violations-dialog .compact-flow-content {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.c1-violations-dialog .summary-panel {
+  padding: 0;
+  border: 0;
+}
+
+.c1-violations-dialog .live-summary-inline {
+  background: var(--soft-red);
+  border-color: #f3c5ca;
+}
+
+.c1-violations-dialog textarea {
+  height: 96px;
+  min-height: 72px;
+}
+
+.c1-violations-dialog .compact-flow-content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.c1-violations-dialog .rule-violation-row {
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid #f1dddd;
+  border-radius: 0;
+  background: #fff;
+}
+
+.rule-violation-name h3 {
+  margin: 0;
+}
+
+.rule-violation-name small {
+  display: block;
+  color: #6d5b5d;
+  font-size: 10px;
+}
+
+.rule-violation-name h3 small {
+  display: inline;
+}
+
+.warning-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  font-size: 12px;
+}
+
+.warning-check input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin: 0;
+  accent-color: #a7293e;
+}
+
+.c1-violations-header > small,
+.c1-violations-dialog .live-summary-inline strong {
+  white-space: nowrap;
+}
+
+.c1-violations-header > small {
+  font-size: 10px;
+}
+
+.c1-violations-dialog .counter-line {
+  grid-template-columns: 44px 24px 44px;
+  gap: 2px;
+}
+
+.c1-violations-dialog .counter-line button {
+  min-height: 44px;
+}
+
+.c1-violations-dialog .rule-violation-note {
+  border: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.c1-violations-dialog .rule-violation-note textarea {
+  height: 48px;
+  min-height: 48px;
+}
+
+.previous-violations {
+  font-size: 12px;
+  color: #805411;
+}
+
+.historical-rule-label {
+  color: #805411;
+  font-size: 11px;
+}
+
+.previous-violations p {
+  overflow-wrap: anywhere;
+}
+
+body:has(#c1ViolationsDialog[open], #c2PositionDialog[open]) .flow-actions {
+  visibility: hidden;
+}
+
+.compact-flow-content .score-row {
+  gap: 5px;
+  padding: 6px;
+  grid-template-columns: auto 38px 38px 38px minmax(50px, auto);
+}
+
+.compact-flow-content .score-row .zone {
+  width: 30px;
+  height: 30px;
+}
+
+.compact-flow-content .score-row button,
+.compact-flow-content .score-row strong {
+  min-height: 36px;
+  font-size: 17px;
+}
+
+.compact-flow-content .score-row b {
+  font-size: 12px;
+}
+
+.compact-flow-content .signature-box {
+  gap: 6px;
+}
+
+.compact-flow-content .signature-box canvas {
+  height: 92px;
+}
+
+.compact-flow-content .signature-box img {
+  min-height: 88px;
+  max-height: 96px;
+}
+
+.compact-flow-content .action-row button {
+  min-height: 42px;
+}
+
+.flow-panel,
+.summary-panel {
+  padding: 13px;
+}
+
+.flow-panel {
+  background: #fff;
+  border-color: #deedf9;
+  box-shadow: 0 6px 16px rgba(9, 35, 74, .07);
+}
+
+.summary-panel {
+  background: linear-gradient(180deg, #eef8ff, #ffffff);
+  border-color: #d6eaf9;
+  box-shadow: 0 5px 14px rgba(9, 35, 74, .055);
+}
+
+.flow-panel h2,
+.summary-panel h2 {
+  margin: 2px 0 10px;
+  font-size: 22px;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.summary-panel h3 {
+  margin: 0 0 9px;
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.flow-header {
+  display: grid;
+  gap: 10px;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.identity-grid .team-name {
+  grid-column: 1 / -1;
+}
+
+.inspection-header {
+  padding: 9px 10px;
+  border: 1px solid #dfeaf5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.inspection-title-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.inspection-back {
+  min-height: 36px;
+  padding: 0 14px;
+  color: var(--navy);
+  background: var(--soft-blue);
+  font-size: 13px;
+}
+
+.inspection-title-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.inspection-title-row h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.inspection-title-row > b {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.inspection-team-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #eef3f8;
+}
+
+.inspection-team-strip div {
+  min-width: 0;
+}
+
+.inspection-team-strip .team-name {
+  grid-column: 1 / -1;
+}
+
+.inspection-team-strip span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.inspection-team-strip b {
+  display: block;
+  min-width: 0;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.12;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspection-card {
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 0;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid #dfeaf5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.inspection-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf3f8;
+}
+
+.inspection-row:last-child {
+  border-bottom: 0;
+}
+
+.inspection-row-wide {
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+.inspection-copy {
+  min-width: 0;
+}
+
+.inspection-copy h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 15px;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.inspection-copy p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.inspection-value {
+  min-width: 92px;
+  padding: 10px 12px;
+  border-radius: 9999px;
+  color: var(--navy);
+  background: var(--soft-blue);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.inspection-weight-input {
+  width: min(168px, 42vw);
+}
+
+.inspection-weight-input input {
+  min-height: 40px;
+  border-radius: 9999px;
+  font-size: 17px;
+  font-weight: 850;
+  text-align: right;
+}
+
+.inspection-card .segmented {
+  grid-template-columns: repeat(2, minmax(76px, 1fr));
+  gap: 7px;
+}
+
+.inspection-card .segmented.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.inspection-card .segmented button {
+  min-height: 38px;
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 1.05;
+}
+
+.inspection-timer {
+  min-height: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.inspection-keyboard .inspection-timer {
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.inspection-keyboard .inspection-actions {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.inspection-keyboard .inspection-team-strip {
+  display: none;
+}
+
+.inspection-keyboard-tight .inspection-card > :not(:has(#weightInput)) {
+  display: none;
+}
+
+.inspection-timer span {
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.inspection-timer strong {
+  color: var(--navy);
+  font-size: clamp(42px, 16vw, 76px);
+  font-weight: 950;
+  line-height: .95;
+  letter-spacing: 0;
+}
+
+.inspection-timer.active strong {
+  color: var(--amber);
+}
+
+.inspection-timer-actions {
+  width: min(360px, 100%);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 8px;
+  justify-self: center;
+}
+
+.inspection-timer-actions button {
+  min-height: 42px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.inspection-timer-actions .timer-start {
+  min-height: 48px;
+  color: #fff;
+  background: var(--green);
+  box-shadow: 0 8px 18px rgba(21, 146, 87, .22);
+}
+
+.inspection-timer-actions .secondary {
+  color: var(--navy);
+  background: var(--soft-blue);
+}
+
+.form-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.rule-note,
+.inline-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.segmented.three {
+  grid-template-columns: 1fr;
+}
+
+.segmented button {
+  color: var(--ink);
+  background: #eef3f8;
+}
+
+.segmented button.active.pass {
+  color: #fff;
+  background: var(--green);
+}
+
+.segmented button.active.fail,
+.segmented button.active.nq {
+  color: #fff;
+  background: var(--red);
+}
+
+.segmented button.active.correction {
+  color: #2f2300;
+  background: var(--amber);
+}
+
+.field-label {
+  display: grid;
+  gap: 7px;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.weight-input {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.weight-input span {
+  font-weight: 900;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.action-row.single {
+  grid-template-columns: 1fr;
+}
+
+.inspection-actions button {
+  min-height: 42px;
+}
+
+.inspection-actions {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-self: stretch;
+  box-sizing: border-box;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+
+.inspection-actions button {
+  width: 100%;
+  min-width: 0;
+}
+
+button.secondary {
+  color: var(--ink);
+  background: #edf2f7;
+}
+
+button.danger {
+  background: var(--red);
+}
+
+.timer-card {
+  display: grid;
+  gap: 12px;
+  place-items: center;
+  padding: 24px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: linear-gradient(180deg, #eff8ff, #ffffff);
+  border: 1px solid #cfe7ff;
+}
+
+.timer-card strong {
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.violation-list {
+  display: grid;
+  gap: 9px;
+}
+
+.violation-row {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  box-shadow: none;
+}
+
+.violation-row h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.violation-counters {
+  display: grid;
+  gap: 8px;
+}
+
+.counter-line {
+  display: grid;
+  grid-template-columns: 1fr 48px 48px 48px;
+  gap: 7px;
+  align-items: center;
+}
+
+.counter-line span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.counter-line strong {
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f5f8fb;
+  font-size: 22px;
+}
+
+.counter-line button {
+  padding: 0;
+  color: var(--ink);
+  background: #e8eef5;
+  font-size: 24px;
+}
+
+.counter-line button.plus {
+  color: #fff;
+  background: var(--blue);
+}
+
+.counter-line.penalty button.plus {
+  background: var(--red);
+}
+
+.live-summary,
+.score-summary {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff8e7;
+  border: 1px solid #f2d78d;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(16, 33, 61, .1);
+}
+
+.summary-row:last-child {
+  border-bottom: 0;
+}
+
+.summary-row span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.summary-row strong {
+  text-align: right;
+  font-size: 17px;
+}
+
+.deduction {
+  color: var(--red);
+}
+
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.number-grid button {
+  min-height: 54px;
+  padding: 0;
+  color: var(--ink);
+  background: #eef3f8;
+  font-size: 19px;
+}
+
+.number-grid button.active {
+  color: #fff;
+  background: var(--blue);
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: auto 48px 48px 48px minmax(58px, auto);
+  gap: 7px;
+  align-items: center;
+  padding: 10px;
+  box-shadow: none;
+}
+
+.score-row .zone {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 900;
+}
+
+.zone.a { background: #f4a400; color: #1f1600; }
+.zone.b { background: #58b61f; }
+.zone.c { background: #0b91d1; }
+.zone.d { background: #8b3eea; }
+.zone.e { background: #e02030; }
+
+.score-row button {
+  min-height: 46px;
+  padding: 0;
+  color: var(--ink);
+  background: #e8eef5;
+  font-size: 23px;
+}
+
+.score-row button.plus {
+  color: #fff;
+  background: var(--blue);
+}
+
+.score-row strong {
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f5f8fb;
+  font-size: 20px;
+}
+
+.score-row b {
+  text-align: right;
+  font-size: 15px;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.signature-box {
+  display: grid;
+  gap: 8px;
+}
+
+.signature-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.signature-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.signature-head button {
+  min-height: 36px;
+  padding: 0 11px;
+  color: var(--blue);
+  background: var(--soft-blue);
+}
+
+.signature-box canvas {
+  width: 100%;
+  height: 138px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.signature-box img {
+  width: 100%;
+  min-height: 120px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.signature-box p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.compact-flow-content.c1-review-content {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  overflow: hidden;
+}
+
+.c1-review-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.c1-review-facts dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.c1-review-facts dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.c1-review-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--soft-amber);
+  font-size: 14px;
+}
+
+.c1-review-total strong {
+  font-size: 18px;
+}
+
+.c1-signature-preview {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.c1-signature-preview button {
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f1f3f4;
+}
+
+.signature-click-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #8a8f94;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.c1-signature-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.c1-signature-dialog[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border: 0;
+  background: white;
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.c1-signature-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.c1-signature-surface {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.c1-signature-dialog canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#c1SignatureOkBtn {
+  grid-column: 2;
+}
+
+.empty-state {
+  margin: 18px 0 0;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 800;
+}
+
+.app-message {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  color: var(--muted);
+  background: var(--page);
+  text-align: center;
+  font-weight: 900;
+}
+
+.error-message {
+  align-content: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.error-message p {
+  color: var(--red);
+  font-weight: 800;
+}
+
+@media (min-width: 720px) {
+  .app-shell.inspection-mode {
+    width: min(840px, 100%);
+  }
+
+  .inspection-layout {
+    gap: 10px;
+  }
+
+  .compact-flow-layout {
+    gap: 10px;
+  }
+
+  .inspection-team-strip {
+    grid-template-columns: .7fr .7fr .95fr 1.8fr;
+  }
+
+  .inspection-team-strip .team-name {
+    grid-column: auto;
+  }
+
+  .inspection-card {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    align-content: stretch;
+  }
+
+  .inspection-row {
+    padding: 10px;
+    border: 1px solid #edf3f8;
+    border-radius: 8px;
+  }
+
+  .inspection-row-wide {
+    grid-column: 1 / -1;
+  }
+
+  .inspection-actions {
+    width: min(430px, 100%);
+    justify-self: end;
+  }
+
+  .compact-flow-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: stretch;
+  }
+
+  .compact-flow-content > .summary-panel:only-child,
+  .compact-flow-content > .action-row,
+  .compact-flow-content > .live-summary,
+  .compact-flow-content > .score-summary {
+    grid-column: 1 / -1;
+  }
+
+  .compact-flow-content .signature-box {
+    grid-column: 1 / -1;
+  }
+
+  .compact-flow-content .action-row:last-child {
+    width: min(430px, 100%);
+    justify-self: end;
+  }
+}
+
+@media (max-height: 700px) {
+  .compact-flow-content .c1-scoring-panel {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .c1-scoring-panel h3 {
+    margin-bottom: 0;
+  }
+
+  .compact-flow-content .projectile-grid {
+    gap: 4px;
+  }
+
+  .compact-flow-content .violations-panel {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .compact-flow-content .violation-row {
+    padding: 5px;
+  }
+
+  .compact-flow-content .violation-list {
+    gap: 4px;
+  }
+
+  .inspection-mode .app-header {
+    padding-top: calc(7px + env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+
+  .inspection-mode .brand img {
+    width: 48px;
+    height: 40px;
+  }
+
+  .inspection-mode .brand h1 {
+    font-size: 20px;
+  }
+
+  .inspection-header {
+    padding: 8px;
+  }
+
+  .inspection-title-row h2 {
+    font-size: 18px;
+  }
+
+  .inspection-team-strip {
+    gap: 6px;
+    margin-top: 7px;
+    padding-top: 7px;
+  }
+
+  .compact-flow-page .inspection-team-strip {
+    grid-template-columns: .6fr .6fr 1fr 1.5fr;
+  }
+
+  .compact-flow-page .inspection-team-strip .team-name {
+    grid-column: auto;
+  }
+
+  .inspection-card {
+    padding: 8px;
+  }
+
+  .inspection-row {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .inspection-card .segmented button {
+    min-height: 34px;
+  }
+
+  .inspection-weight-input input,
+  .inspection-actions button,
+  .compact-flow-content .action-row button {
+    min-height: 38px;
+  }
+
+  .compact-flow-content .summary-row {
+    padding: 4px 0;
+  }
+
+  .compact-flow-content .signature-box canvas {
+    height: 78px;
+  }
+
+  .compact-flow-content .number-grid button {
+    min-height: 38px;
+  }
+}
+
+@media (max-height: 600px) {
+  .compact-flow-content .c1-scoring-panel .number-grid button {
+    min-height: 34px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .compact-flow-page .inspection-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  .compact-flow-page .inspection-team-strip {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .compact-flow-content.c2-scoring-content {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+
+  .c2-scoring-content .c2-field-stage {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
+  .c2-scoring-content > :not(.c2-field-stage) {
+    grid-column: 2;
+  }
+
+  .compact-flow-content.c1-review-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .compact-flow-content:has(.c1-scoring-panel) {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  .compact-flow-content .c1-scoring-panel {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    gap: 4px;
+  }
+
+  .c1-scoring-panel .mini-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px;
+  }
+
+  .compact-flow-content .c1-violations-bar,
+  .compact-flow-content .c1-score-summary {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 560px) {
+  .app-shell {
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+}
+
+/* Judge ID reference implementation: cyan chrome, compact white work cards,
+   and green action controls. This file is intentionally isolated from the
+   production judge stylesheet while it is being reviewed. */
+.judge-v2 {
+  --ink: #16324f;
+  --muted: #6f7d8b;
+  --line: #d7e0e6;
+  --page: #ffffff;
+  --panel: #ffffff;
+  --navy: #087f96;
+  --blue: #08abc4;
+  --blue-deep: #07869c;
+  --green: #07884a;
+  --green-dark: #056b3b;
+  --amber: #f4a300;
+  --red: #df3448;
+  --soft-blue: #e6f8fb;
+  --soft-green: #edf9f2;
+  --soft-amber: #fff7df;
+  --soft-red: #fff0f1;
+  background: var(--page);
+  color: var(--ink);
+}
+
+body.judge-v2-body,
+body.judge-v2-body .app-shell,
+.judge-v2 .screen,
+.judge-v2 .flow-screen {
+  background: #ffffff;
+}
+
+.judge-v2 .top-stack { position: sticky; top: 0; }
+.app-shell.judge-v2 { border-inline: 0; }
+.judge-v2 .app-header {
+  min-height: 72px;
+  padding: calc(10px + env(safe-area-inset-top)) clamp(14px, 3vw, 30px) 12px;
+  color: #fff;
+  background: var(--jr-header-cyan);
+  border-bottom: 0;
+  box-shadow: 0 3px 14px rgba(14, 100, 118, .18);
+}
+.judge-v2.app-shell[data-challenge="selection"] .app-header,
+.judge-v2.app-shell[data-challenge="2"] .app-header {
+  background: var(--jr-header-cyan);
+}
+.app-shell.judge-v2[data-challenge="1"] .app-header { box-shadow: none; }
+.judge-v2 .brand img { width: 43px; height: 43px; }
+.judge-v2 .brand { gap: 9px; }
+.judge-v2 .brand p { opacity: .92; font-size: 11px; letter-spacing: .02em; }
+.judge-v2 .brand h1 { font-size: clamp(16px, 4vw, 22px); }
+.judge-v2 .session { gap: 8px; }
+.judge-v2 .session button { min-height: 34px; padding: 0 12px; color: #08758a; background: #fff; font-size: 12px; }
+.judge-v2 .header-back { position: absolute; left: 12px; z-index: 2; width: 34px; min-height: 34px; padding: 0; border: 0; border-radius: 50%; color: #08758a; background: transparent; font-size: 0; }
+.judge-v2 .header-back { position: relative; font-size: 0; }
+.judge-v2 .header-back::before,
+.judge-v2 .header-back::after { display: none; }
+.judge-v2 .home-icon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.judge-v2 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.judge-v2 .app-header:has(.header-back:not([hidden])) .brand { margin-left: 44px; }
+.judge-v2 .progress-block { margin: 0; padding: 10px clamp(14px, 3vw, 30px) 11px; background: #fff; border-bottom: 1px solid var(--line); }
+.judge-v2 .progress-track { height: 7px; background: #e5ebef; }
+.judge-v2 .progress-track span { background: #08abc4; }
+.judge-v2 #teamStatus.team-status-empty { display: none; }
+.judge-v2 .screen { padding: clamp(14px, 3vw, 28px); }
+.judge-v2 button { min-height: 42px; border-radius: 7px; background: var(--green); box-shadow: none; font-size: 14px; }
+.judge-v2 button:hover:not(:disabled), .judge-v2 button:focus-visible { background: var(--green-dark); }
+.judge-v2 button.secondary { color: #53616d; background: #e4e8ea; }
+.judge-v2 button.secondary:hover:not(:disabled) { background: #d4dade; }
+.judge-v2 input, .judge-v2 textarea { border-radius: 5px; }
+
+/* Keep the position controls as transparent hit areas even when the shared
+   button hover/focus rules run after the field layout rules above. */
+.judge-v2 button.c2-position,
+.judge-v2 button.c2-position:hover,
+.judge-v2 button.c2-position:active,
+.judge-v2 button.c2-position:focus,
+.judge-v2 button.c2-position:focus-visible,
+.judge-v2 button.c2-position.selected,
+.judge-v2 button.c2-position.selected:hover,
+.judge-v2 button.c2-position.selected:active,
+.judge-v2 button.c2-position.selected:focus,
+.judge-v2 button.c2-position.selected:focus-visible {
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Competition selection follows the supplied mobile reference. It is kept
+   scoped to this screen so the scoring and team screens are unchanged. */
+.judge-v2 .selection-screen { padding: 62px 22px 30px; }
+.judge-v2 .app-shell[data-challenge="selection"] #headerCompetitionName { display: none; }
+.judge-v2 .competition-options { display: grid; max-width: 520px; margin: 0 auto; gap: 68px; padding: 0; }
+.judge-v2 .competition-option,
+.judge-v2 .competition-option[data-challenge="2"] {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  min-height: 0;
+  width: 84%;
+  margin-inline: auto;
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+.judge-v2 .selection-screen .competition-option:focus,
+.judge-v2 .selection-screen .competition-option:hover,
+.judge-v2 .selection-screen .competition-option:focus-visible {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.judge-v2 .mission-visual {
+  display: block;
+  width: 100%;
+  height: 190px;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  background: #fff;
+}
+.judge-v2 .mission-complete-badge {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #008f4c;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+}
+.judge-v2 .competition-number { display: none; }
+.judge-v2 .competition-option-copy,
+.judge-v2 .competition-option[data-challenge="2"] .competition-option-copy {
+  display: grid;
+  width: 100%;
+  min-height: 96px;
+  align-content: center;
+  gap: 3px;
+  padding: 9px 12px 12px;
+  border-radius: 30px;
+  color: #fff;
+  background: #6dcdd0;
+  text-align: center;
+}
+.judge-v2 .competition-option[data-challenge="2"] .competition-option-copy { background: #12b8d4; }
+.judge-v2 .competition-option-copy strong { font-size: 24px; line-height: 1.12; }
+.judge-v2 .competition-option-copy > span { color: #000; font-size: 18px; font-weight: 800; }
+.judge-v2 .competition-option-copy small { display: none; }
+.judge-v2 .selection-screen .competition-option:disabled { opacity: 1; }
+
+.judge-v2 .team-screen { max-width: 1180px; margin: 0 auto; }
+.judge-v2 .team-navigation { min-height: 42px; margin-bottom: 10px; }
+.judge-v2 .team-navigation h2 { font-size: 18px; font-weight: 800; }
+.judge-v2 .search-box { max-width: 360px; margin: 0 0 12px auto; }
+.judge-v2 .team-list { display: grid; gap: 1px; overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 2px 8px rgba(40, 69, 84, .06); }
+.judge-v2 .team-list::before { display: none; }
+.judge-v2 .team-table-head { display: none; }
+.judge-v2 .team-card { min-width: 840px; display: grid; grid-template-columns: 28px 72px 92px minmax(150px, 1fr) 70px 110px 94px 150px; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border-radius: 0; }
+.judge-v2 .team-card:nth-child(even) { background: #f8fafb; }
+.judge-v2 .team-card .team-name { font-size: 14px; }
+.judge-v2 .judge-v2-team-row .team-order { width: 24px; height: 24px; border-radius: 4px; color: #4d6876; background: #edf3f5; font-size: 11px; }
+.judge-v2 .judge-v2-team-row .team-cell { min-width: 0; }
+.judge-v2 .judge-v2-team-row .team-cell > span { display: block; color: #788791; font-size: 9px; font-weight: 900; text-transform: uppercase; }
+.judge-v2 .judge-v2-team-row .team-cell > b { display: block; overflow: hidden; color: #173b52; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.judge-v2 .judge-v2-team-row .team-score-values { display: grid; gap: 2px; min-width: 0; }
+.judge-v2 .judge-v2-team-row .team-score-values > b { display: block; overflow: hidden; color: #173b52; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.judge-v2 .judge-v2-team-row .team-final-score { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px; color: #788791; font-size: 9px; font-weight: 900; text-transform: uppercase; white-space: nowrap; }
+.judge-v2 .judge-v2-team-row .team-final-score b { color: #173b52; font-size: 12px; }
+.judge-v2 .judge-v2-team-row .team-not-qualified-icon { position: relative; display: inline-block; flex: 0 0 38px; width: 38px; height: 38px; margin-right: 6px; overflow: hidden; border-radius: 50%; color: transparent; -webkit-text-fill-color: transparent; background: #ff3345; font-size: 0; line-height: 0; text-indent: -9999px; vertical-align: middle; }
+.judge-v2 .judge-v2-team-row .team-not-qualified-icon::before,
+.judge-v2 .judge-v2-team-row .team-not-qualified-icon::after { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 4px; border-radius: 999px; background: #fff; transform-origin: center; }
+.judge-v2 .judge-v2-team-row .team-not-qualified-icon::before { transform: translate(-50%, -50%) rotate(45deg); }
+.judge-v2 .judge-v2-team-row .team-not-qualified-icon::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.judge-v2 .judge-v2-team-row .team-score-values .team-not-qualified-icon { margin-right: 0; }
+.judge-v2 .judge-v2-team-row .team-transport-note > span { text-transform: none; }
+.judge-v2 .judge-v2-team-row .team-transport-note { display: grid; grid-template-columns: max-content max-content; align-items: baseline; gap: 5px; }
+.judge-v2 .judge-v2-team-row .team-actions { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 0; }
+.judge-v2 .judge-v2-team-row .team-actions button { min-height: 32px; padding: 0 8px; border-radius: 5px; font-size: 11px; }
+.judge-v2 .judge-v2-team-row .team-transport-note { grid-column: 4 / 9; }
+
+/* Keep the pre-existing landscape table unchanged while the portrait table
+   uses the real sticky header above. */
+@media (min-width: 561px) and (orientation: landscape) {
+  .judge-v2 .team-list::before {
+    content: 'No.   Table   Team Number   Team Name   Field   Inspection   Score   Action';
+    display: block;
+    min-width: 840px;
+    padding: 7px 12px;
+    box-sizing: border-box;
+    color: #5d6d78;
+    background: #eef3f5;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    white-space: pre;
+  }
+
+  .judge-v2 .team-table-head { display: none; }
+
+  /* The landscape roster uses the table header above the rows too; keep row
+     cells to values so labels are not duplicated in every team. */
+  .judge-v2 .team-card > .team-cell > span,
+  .judge-v2 .team-card > .team-transport-note > span,
+  .judge-v2 .team-card .team-final-score > span {
+    display: none;
+  }
+
+  .judge-v2 .team-card .team-score-values,
+  .judge-v2 .team-card .team-final-score {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.judge-v2 .inspection-card, .judge-v2 .summary-panel, .judge-v2 .score-summary, .judge-v2 .c1-scoring-panel, .judge-v2 .timer-card { border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 8px rgba(40, 69, 84, .06); }
+.judge-v2 .inspection-header, .judge-v2 .inspection-team-strip { background: #fff; }
+.judge-v2 .inspection-header { padding: 12px 14px; border: 0; border-radius: 0; box-shadow: none; }
+.judge-v2 .inspection-team-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
+.judge-v2 .inspection-team-order { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; color: #0d638b; background: #ededed; font-size: 18px; font-weight: 800; }
+.judge-v2 .inspection-team-copy { min-width: 0; display: grid; gap: 6px; }
+.judge-v2 .inspection-team-copy strong { overflow: hidden; color: #0d638b; font-size: 18px; line-height: 1.05; text-overflow: ellipsis; white-space: nowrap; }
+.judge-v2 .inspection-team-copy span { color: #929292; font-size: 15px; line-height: 1.1; }
+.judge-v2 .inspection-team-copy b { margin-left: 12px; color: #0d638b; font-weight: 500; }
+.judge-v2 .skip-team-button { position: relative; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; color: transparent; -webkit-text-fill-color: transparent; background: #ff3345; font-size: 0; line-height: 0; text-indent: -9999px; }
+.judge-v2 .skip-team-button::before,
+.judge-v2 .skip-team-button::after { content: ''; position: absolute; top: 50%; left: 50%; width: 28px; height: 5px; border-radius: 999px; background: #fff; transform-origin: center; }
+.judge-v2 .skip-team-button::before { transform: translate(-50%, -50%) rotate(45deg); }
+.judge-v2 .skip-team-button::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.judge-v2 .inspection-card .segmented button:not(.active) { color: #8b8f92; background: #ededed; }
+.judge-v2 .inspection-card .segmented button.active.pass { color: #fff; background: var(--green); }
+.judge-v2 .inspection-timer { color: #087e9a; }
+.judge-v2 .inspection-timer strong { color: #087e9a; font-size: clamp(46px, 9vw, 84px); letter-spacing: -.04em; }
+.judge-v2 .inspection-chip.ok, .judge-v2 .pass { color: #087c43; background: #dff5e8; }
+.judge-v2 .inspection-chip.warn, .judge-v2 .warn { color: #986600; background: #fff0c9; }
+.judge-v2 .number-grid button, .judge-v2 .projectile-grid button { color: #213c55; background: #eef2f5; border: 1px solid #d9e2e7; }
+.judge-v2 .number-grid button[aria-pressed="true"], .judge-v2 .projectile-grid button[aria-pressed="true"] { color: #fff; background: #0ba7bd; border-color: #0ba7bd; }
+.judge-v2 .c1-violations-bar { color: #c02f40; background: #fff1f2; border: 1px solid #f4c9cf; }
+.judge-v2 .deduction, .judge-v2 .penalty { color: #d33846; }
+.judge-v2 .signature-box { background: #fff; }
+.judge-v2 .c1-signature-preview button { color: #8a8f94; background: #f1f3f4; }
+.judge-v2 .signature-surface, .judge-v2 canvas { border-color: #cfd9de; border-radius: 5px; }
+.judge-v2 .flow-kicker { color: #087f96; }
+.judge-v2 .flow-screen { background: var(--page); }
+.judge-v2 .action-row { gap: 10px; }
+
+/* C1 scoring keeps the transported-projectile grid dominant while the
+   warning and score summaries remain compact, content-sized panels. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 12px;
+  }
+
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) .c1-scoring-panel,
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) .c1-violations-bar,
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) .c1-score-summary,
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) > .flow-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .judge-v2[data-challenge="1"] .compact-flow-content .c1-violations-bar {
+    min-height: 48px;
+    align-self: start;
+    color: #7d2632;
+    background: #fff7f7;
+    border-color: #efc9ce;
+  }
+
+  .judge-v2[data-challenge="1"] .compact-flow-content .c1-score-summary {
+    align-self: start;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) {
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 12px 16px;
+  }
+
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) .c1-scoring-panel {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    align-self: start;
+    overflow: visible;
+  }
+
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) .c1-violations-bar {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    min-height: 48px;
+    color: #7d2632;
+    background: #fff7f7;
+    border-color: #efc9ce;
+  }
+
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) .c1-score-summary {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .judge-v2[data-challenge="1"] .compact-flow-content:has(.c1-scoring-panel) > .flow-actions {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+
+/* C1 Summary presentation only: keep the information and signature areas
+   independent from the shared Inspection/Scoring layout rules. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2[data-challenge="1"] .compact-flow-content.c1-review-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 110px auto;
+    align-content: start;
+    gap: 12px;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-summary {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-facts {
+    gap: 14px 12px;
+    padding: 10px 0;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-facts dt {
+    font-size: clamp(16px, 2vw, 18px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-facts dd {
+    margin-top: 4px;
+    font-size: clamp(24px, 3.2vw, 28px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-total {
+    grid-column: 1 / -1;
+    padding: 12px 14px;
+    font-size: 20px;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-total strong {
+    font-size: clamp(44px, 6vw, 52px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-signature-preview {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-signature-preview button {
+    height: 110px;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content > .flow-actions {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .judge-v2[data-challenge="1"] .compact-flow-content.c1-review-content {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    gap: 16px;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-summary {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-facts {
+    gap: 16px 14px;
+    padding: 12px 0;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-facts dt {
+    font-size: clamp(16px, 1.6vw, 18px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-facts dd {
+    margin-top: 4px;
+    font-size: clamp(24px, 2.4vw, 30px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-total {
+    padding: 14px 16px;
+    font-size: 22px;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-review-total strong {
+    font-size: clamp(46px, 5vw, 56px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content .c1-signature-preview {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .judge-v2[data-challenge="1"] .c1-review-content > .flow-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* C1 scoring projectile choices stay a 7-column, 3-row touch grid. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2[data-challenge="1"] .c1-scoring-panel .projectile-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(8px, 1.1vw, 12px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-scoring-panel .projectile-grid button {
+    min-height: clamp(86px, 8.5vh, 94px);
+    font-size: clamp(26px, 3.2vw, 30px);
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .judge-v2[data-challenge="1"] .c1-scoring-panel .projectile-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(8px, 1vw, 12px);
+  }
+
+  .judge-v2[data-challenge="1"] .c1-scoring-panel .projectile-grid button {
+    min-height: clamp(92px, 13vh, 100px);
+    font-size: clamp(28px, 2.4vw, 32px);
+  }
+}
+
+.judge-v2-preview-shell { min-height: 100dvh; display: grid; place-items: center; padding: 18px; background: #f5f7f9; }
+.judge-v2-preview-card { width: min(100%, 360px); display: grid; gap: 12px; padding: 26px 22px 22px; text-align: center; color: #087f96; background: #fff; border: 1px solid #d7e0e6; border-radius: 8px; box-shadow: 0 8px 26px rgba(40,69,84,.12); }
+.judge-v2-preview-logo { width: 108px; height: 78px; object-fit: contain; margin: 0 auto 2px; }
+.judge-v2-preview-card h1 { margin: 0; font-size: 24px; letter-spacing: .02em; }
+.judge-v2-preview-card label { display: grid; gap: 5px; color: #6f7d8b; font-size: 11px; font-weight: 900; text-align: left; }
+.judge-v2-preview-card input { min-height: 40px; text-align: center; color: #16324f; background: #f4f6f7; }
+.judge-v2-preview-kicker { margin: 0; color: #087f96; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+.judge-v2-preview-identity { display: grid; gap: 4px; padding: 10px 0 14px; border-bottom: 1px solid #d7e0e6; color: #16324f; }
+.judge-v2-preview-identity span { color: #6f7d8b; font-size: 12px; }
+.judge-v2-preview-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; text-align: left; }
+.judge-v2-preview-details div { padding: 8px; background: #f4f7f8; border-radius: 5px; }
+.judge-v2-preview-details dt { color: #6f7d8b; font-size: 10px; font-weight: 900; text-transform: uppercase; }
+.judge-v2-preview-details dd { margin: 2px 0 0; color: #16324f; font-size: 12px; font-weight: 850; }
+.judge-v2-preview-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.judge-v2-preview-card button { min-height: 42px; border-radius: 7px; background: #07884a; }
+.judge-v2-preview-card button.preview-secondary { color: #53616d; background: #e4e8ea; }
+
+@media (min-width: 820px) {
+  .app-shell.judge-v2 { width: min(1180px, 100%); }
+  .judge-v2 .selection-screen { padding-top: 62px; }
+  .judge-v2 .competition-options { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; gap: 24px; }
+  .judge-v2 .competition-option { width: 100%; }
+  .judge-v2 .flow-screen { padding-inline: clamp(24px, 5vw, 72px); }
+}
+
+/* Tablet portrait keeps the application chrome in view while the roster is
+   the only scroll region.  This deliberately does not target landscape: the
+   landscape composition has its own viewport treatment below. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 108px;
+    padding: calc(14px + env(safe-area-inset-top)) clamp(18px, 4vw, 42px) 14px;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .brand {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 10px;
+    min-width: 0;
+    max-width: calc(100% - 112px);
+    margin-left: 0 !important;
+    padding-right: 0;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .brand img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .brand p,
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .brand small {
+    display: block;
+    color: #0d638b;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .brand h1 {
+    overflow: hidden;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .session {
+    position: absolute;
+    top: 18px;
+    right: clamp(18px, 4vw, 42px);
+    z-index: 3;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .session span {
+    display: block;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .session button {
+    display: none;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .header-back {
+    position: absolute;
+    top: 46px;
+    right: clamp(18px, 4vw, 42px);
+    left: auto;
+    z-index: 4;
+    width: 54px;
+    height: 54px;
+    min-height: 54px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #6dcdd0;
+    background: transparent;
+    pointer-events: auto;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .home-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) > .top-stack {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) > #teamScreen:not([hidden]) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(18px, 3vw, 32px) clamp(18px, 4vw, 48px) calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-navigation,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .round-confirmation,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .search-box,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-status {
+    flex: 0 0 auto;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    align-content: start;
+    grid-auto-rows: max-content;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-list::before {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    align-self: start;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 28px 54px 84px minmax(110px, 1fr) 56px 66px minmax(100px, 1fr) 58px 80px;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 7px 6px;
+    color: #5d6d78;
+    background: #eef3f5;
+    border-bottom: 1px solid #d7e0e6;
+    font-size: 8px;
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head span {
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head[data-challenge="1"] span:nth-child(7),
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head[data-challenge="2"] span:nth-child(6) {
+    max-width: 78px;
+    justify-self: center;
+  }
+
+  /* Keep the table inside the portrait viewport on iPad-sized screens while
+     retaining a minimum readable name column for narrower Android tablets. */
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-list::before,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-list::before {
+    box-sizing: border-box;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card {
+    grid-template-columns: 28px 54px 84px minmax(110px, 1fr) 56px 66px minmax(100px, 1fr) 58px 80px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-actions {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell > b,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note > b {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-name > b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Team numbers are authoritative identifiers, so they must remain fully
+     visible in the tablet table instead of being replaced with an ellipsis. */
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-number > b {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-actions {
+    align-self: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-actions.split {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(28px, auto));
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-actions button {
+    min-width: 0;
+    min-height: 28px;
+    padding-inline: 4px;
+    border-radius: 5px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-table { grid-column: 2; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-number { grid-column: 3; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-name { grid-column: 4; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-field { grid-column: 5; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-inspection { grid-column: 6; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note { grid-column: 7; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-score-cell { grid-column: 8; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-actions { grid-column: 9; }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head[data-challenge="2"],
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] {
+    grid-template-columns: 28px 54px 84px minmax(110px, 1fr) 56px minmax(110px, 1fr) 58px 80px;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-cell-field { grid-column: 5; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-transport-note { grid-column: 6; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-score-cell { grid-column: 7; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-actions { grid-column: 8; }
+
+  /* The real table header already names every column. Keep row cells as
+     values only so the same labels are not repeated inside each row. */
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note {
+    display: block;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell > span,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note > span,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card .team-final-score > span {
+    display: none;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card .team-score-values,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card .team-final-score {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    justify-items: center;
+  }
+}
+
+/* The assignment confirmation is inserted directly under body by the
+   shared workflow helper, so scope its v2 treatment through the body class. */
+.judge-v2-body .judge-assignment-screen { background: #f5f7f9; }
+.judge-v2-body .judge-assignment-panel { border-color: #d7e0e6; border-radius: 8px; box-shadow: 0 6px 22px rgba(40, 69, 84, .12); }
+.judge-v2-body .judge-assignment-kicker, .judge-v2-body .judge-assignment-panel h2 { color: #087f96; }
+.judge-v2-body .judge-assignment-next { background: #07884a; border-color: #07884a; border-radius: 7px; }
+.judge-v2-body .judge-assignment-next:hover { background: #056b3b; }
+
+/* Keep the tablet team-list toolbar on one row.  The search box is a sibling
+   of the toolbar in the existing DOM, so remove it from normal flow only
+   while it is open; the list and sticky header keep their original position. */
+@media (min-width: 561px) {
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) > #teamScreen:not([hidden]) {
+    position: relative;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) #teamSearchBox {
+    position: absolute;
+    z-index: 3;
+    top: clamp(24px, 3.4vw, 28px);
+    right: calc(clamp(18px, 4vw, 48px) + 88px);
+    width: min(28vw, 260px);
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) #teamSearchBox > span {
+    display: none;
+  }
+}
+
+@media (min-width: 561px) and (orientation: landscape) {
+  .judge-v2-body .judge-assignment-screen {
+    place-items: stretch;
+    padding: 0;
+    background: #fff;
+  }
+
+  .judge-v2-body .judge-assignment-panel.judge-assignment-jr {
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: clamp(28px, 6vh, 64px) clamp(34px, 7vw, 96px) calc(24px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .judge-v2-body .judge-assignment-gm-logo {
+    width: clamp(150px, 22vw, 220px);
+    height: auto;
+    aspect-ratio: 1.42;
+    margin: 0 auto 8px;
+  }
+
+  .judge-v2-body .judge-assignment-jr h1 {
+    margin: 0 0 10px;
+    color: #07884a;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.08;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-identity {
+    margin: 0 0 clamp(20px, 4vh, 36px);
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-name {
+    color: #555;
+    font-size: clamp(18px, 2.4vw, 24px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details {
+    gap: clamp(16px, 3vh, 26px);
+    margin: 0 0 clamp(22px, 4vh, 36px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 34px;
+  }
+
+  .judge-v2-body .judge-assignment-jr-details span {
+    font-size: clamp(16px, 2vw, 21px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details strong {
+    margin-top: 3px;
+    color: #116a94;
+    font-size: clamp(20px, 2.5vw, 27px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details img {
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: clamp(50px, 6vw, 72px);
+    height: clamp(50px, 6vw, 72px);
+    margin-left: 16px;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-actions {
+    margin-top: auto;
+    gap: 16px;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-actions button {
+    min-height: 50px;
+    border-radius: 9px;
+    font-size: clamp(17px, 2.2vw, 22px);
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-logout {
+    color: #53616d;
+    background: #e4e8ea;
+    border-color: #e4e8ea;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-next {
+    background: #07884a;
+  }
+}
+
+/* Tablet landscape follows the supplied two-column references.  Keep this
+   override after the legacy landscape rules so the real table header remains
+   visible and each scoring step gets a deliberate left/right composition. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .judge-v2.app-shell {
+    width: min(1400px, 100%);
+  }
+
+  .judge-v2 .team-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    align-content: start;
+    grid-auto-rows: max-content;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-list::before {
+    display: none !important;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head {
+    display: grid !important;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    grid-template-columns: 42px 92px 132px minmax(170px, 1.5fr) 92px 118px minmax(150px, 1.35fr) 96px 128px;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 8px;
+    background: #eef3f5;
+    color: #5d6d78;
+    border-bottom: 1px solid #d7e0e6;
+    font-size: clamp(9px, 1vw, 12px);
+    line-height: 1.15;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head span {
+    min-width: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: 42px 92px 132px minmax(170px, 1.5fr) 92px 118px minmax(150px, 1.35fr) 96px 128px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-actions {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell > span,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note > span,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card .team-final-score > span {
+    display: none;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell > b,
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note > b {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-name > b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-number > b {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-table { grid-column: 2; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-number { grid-column: 3; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-name { grid-column: 4; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-field { grid-column: 5; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-cell-inspection { grid-column: 6; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-transport-note { grid-column: 7; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-score-cell { grid-column: 8; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card > .team-actions { grid-column: 9; }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-table-head[data-challenge="2"],
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] {
+    grid-template-columns: 42px 92px 132px minmax(0, 1.5fr) 92px minmax(0, 1.5fr) 96px 128px;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-cell-field { grid-column: 5; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-transport-note { grid-column: 6; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-score-cell { grid-column: 7; }
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-card[data-challenge="2"] > .team-actions { grid-column: 8; }
+
+  .judge-v2 .inspection-layout,
+  .judge-v2 .compact-flow-layout {
+    grid-template-rows: auto minmax(0, 1fr) auto 40px;
+  }
+
+  .judge-v2 .inspection-layout > .inspection-header,
+  .judge-v2 .compact-flow-layout > .flow-header {
+    grid-column: 1 / -1;
+  }
+
+  .judge-v2 .inspection-layout > .inspection-card {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    align-self: stretch;
+  }
+
+  .judge-v2 .inspection-layout > .timer-card {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    align-self: stretch;
+    align-content: center;
+  }
+
+  .judge-v2 .inspection-layout > .inspection-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .judge-v2 .inspection-layout > .status-line,
+  .judge-v2 .compact-flow-layout > .status-line {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .judge-v2 .compact-flow-content {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .judge-v2 .compact-flow-content > .flow-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    justify-self: stretch;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .judge-v2 .compact-flow-content:has(.c1-scoring-panel) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+  }
+
+  .judge-v2 .compact-flow-content .c1-scoring-panel {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .judge-v2 .compact-flow-content .c1-violations-bar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .judge-v2 .compact-flow-content .c1-score-summary {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .judge-v2 .compact-flow-content.c2-scoring-content {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-content: stretch;
+  }
+
+  .judge-v2 .c2-scoring-content .c2-ammo {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .judge-v2 .c2-scoring-content .c2-field-stage {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    min-height: 0;
+  }
+
+  .judge-v2 .c2-scoring-content > .c1-violations-bar {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .judge-v2 .c2-scoring-content > .c2-score-totals {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .judge-v2 .compact-flow-content.c1-review-content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  .judge-v2 .c1-review-content .c1-review-summary {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .judge-v2 .c1-review-content .c1-signature-preview {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .judge-v2 .c1-review-content > .flow-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* C1 inspection landscape follows the approved two-column reference.  The
+   existing DOM already provides the team row, inspection controls, timer and
+   navigation; this only changes their tablet-landscape placement. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .judge-v2[data-challenge="1"] .inspection-layout {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, .46fr) minmax(0, .54fr);
+    grid-template-rows: auto minmax(0, 1fr) auto 40px;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 12px 18px 10px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-team-row {
+    grid-template-columns: 42px minmax(0, 1fr) 48px;
+    gap: 14px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-team-order {
+    width: 42px;
+    height: 42px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-team-copy {
+    min-width: 0;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-timer {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    min-height: 0;
+    align-self: stretch;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+    place-content: stretch;
+    gap: 8px;
+    padding: 18px clamp(18px, 3vw, 42px) 14px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-timer span {
+    align-self: start;
+    justify-self: center;
+    position: relative;
+    top: 22px;
+    font-size: clamp(13px, 1.4vw, 18px);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-timer strong {
+    align-self: center;
+    font-size: clamp(78px, min(13vw, 18vh), 148px);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-timer-actions {
+    align-self: end;
+    width: min(100%, 420px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-timer-actions button {
+    min-height: clamp(44px, 6vh, 60px);
+    padding-inline: 10px;
+    font-size: clamp(13px, 1.4vw, 18px);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-card {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    align-self: stretch;
+    align-content: start;
+    padding: 18px clamp(22px, 3vw, 48px) 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-card .inspection-row {
+    min-height: 0;
+    padding: 14px 0;
+    border: 0;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-card .inspection-copy h3 {
+    font-size: clamp(18px, 2vw, 26px);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-card .inspection-copy p {
+    font-size: clamp(13px, 1.4vw, 18px);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-card .segmented {
+    grid-template-columns: repeat(2, minmax(78px, 1fr));
+    gap: 8px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-card .segmented button {
+    min-height: 44px;
+    font-size: clamp(13px, 1.4vw, 18px);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-weight-input {
+    width: min(180px, 30vw);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-weight-input input {
+    min-height: 44px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-actions {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    width: auto;
+    margin: 0;
+    padding: 10px clamp(22px, 3vw, 48px) 14px;
+    grid-template-columns: max-content max-content;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-actions button {
+    width: auto;
+    min-width: 104px;
+    min-height: 46px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .status-line {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+}
+
+/* Tablet portrait follows the supplied assignment reference: a full white
+   page, centered GreenMech mark, compact identity details and fixed actions. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2-body .judge-assignment-screen {
+    place-items: stretch;
+    padding: 0;
+    background: #fff;
+  }
+
+  .judge-v2-body .judge-assignment-panel.judge-assignment-jr {
+    width: min(100%, 620px);
+    max-width: 620px;
+    margin-inline: auto;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: clamp(42px, 8vh, 88px) clamp(42px, 8vw, 96px) calc(30px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .judge-v2-body .judge-assignment-gm-logo {
+    width: clamp(180px, 27vw, 230px);
+    height: auto;
+    aspect-ratio: 1.42;
+    margin: 0 auto 10px;
+  }
+
+  .judge-v2-body .judge-assignment-jr h1 {
+    margin: 0 0 12px;
+    color: #07884a;
+    font-size: clamp(32px, 4.8vw, 46px);
+    line-height: 1.08;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-identity {
+    margin: 0 0 clamp(28px, 5vh, 52px);
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-name {
+    color: #555;
+    font-size: clamp(20px, 2.7vw, 26px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details {
+    gap: clamp(22px, 4vh, 34px);
+    margin: 0 0 clamp(30px, 5vh, 52px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 38px;
+  }
+
+  .judge-v2-body .judge-assignment-jr-details span {
+    font-size: clamp(18px, 2.5vw, 22px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details strong {
+    margin-top: 4px;
+    color: #116a94;
+    font-size: clamp(22px, 3vw, 28px);
+  }
+
+  .judge-v2-body .judge-assignment-jr-details img {
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: clamp(58px, 8vw, 78px);
+    height: clamp(58px, 8vw, 78px);
+    margin-left: 18px;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-actions {
+    margin-top: auto;
+    gap: 18px;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-actions button {
+    min-height: 54px;
+    border-radius: 9px;
+    font-size: clamp(18px, 2.6vw, 24px);
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-logout {
+    color: #53616d;
+    background: #e4e8ea;
+    border-color: #e4e8ea;
+  }
+
+  .judge-v2-body .judge-assignment-jr .judge-assignment-next {
+    background: #07884a;
+    border-color: #07884a;
+  }
+}
+
+@media (max-width: 560px) {
+  .judge-v2 .app-header { min-height: 64px; }
+  .judge-v2 .session span { display: none; }
+  .judge-v2 .screen { padding-inline: 12px; }
+  .judge-v2 .team-list::before { display: none; }
+  .judge-v2 .team-table-head { display: none; }
+  .judge-v2 .team-card { min-width: 0; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-rows: repeat(6, auto); gap: 2px 8px; padding: 10px 8px; align-items: center; }
+  .judge-v2 .team-card > .team-order { grid-column: 1; grid-row: 1 / span 6; align-self: start; margin-top: 2px; }
+  .judge-v2 .team-card > .team-cell-table { grid-column: 2; grid-row: 1; }
+  .judge-v2 .team-card > .team-cell-number { grid-column: 2; grid-row: 2; }
+  .judge-v2 .team-card > .team-cell-name { grid-column: 2; grid-row: 3; }
+  .judge-v2 .team-card > .team-cell:nth-of-type(4) { grid-column: 2; grid-row: 4; }
+  .judge-v2 .team-card > .team-cell:nth-of-type(5) { grid-column: 2; grid-row: 5; }
+  .judge-v2 .team-card > .team-cell:nth-of-type(6) { grid-column: 2; grid-row: 6; }
+  .judge-v2 .team-card > .team-transport-note { grid-column: 2; grid-row: 7; }
+  .judge-v2 .team-card > .team-actions { grid-column: 3; grid-row: 1 / span 6; align-self: center; min-width: 72px; }
+  .judge-v2 .judge-v2-team-row .team-cell > span { font-size: 9px; letter-spacing: 0; }
+  .judge-v2 .judge-v2-team-row .team-transport-note > span { text-transform: none; }
+  .judge-v2 .judge-v2-team-row .team-cell > b { font-size: 11px; white-space: normal; line-height: 1.15; }
+  .judge-v2 .judge-v2-team-row .team-actions button { min-height: 34px; padding: 0 9px; font-size: 11px; }
+  .judge-v2 .judge-v2-team-row .inspection-chip { min-height: 20px; padding: 2px 3px; font-size: 8px; }
+  .judge-v2 .team-navigation { gap: 7px; }
+  .judge-v2 .team-navigation button { min-height: 37px; padding-inline: 11px; font-size: 12px; }
+  .judge-v2 .competition-option { min-height: 0; }
+  .judge-v2 .inspection-back { width: 36px; min-height: 36px; padding: 0; overflow: hidden; border-radius: 50%; color: #fff; background: var(--red); font-size: 0; }
+  .judge-v2 .inspection-back::after { content: '×'; display: block; font-size: 26px; line-height: 1; font-weight: 500; }
+  .judge-v2 .inspection-title-row { align-items: center; justify-content: space-between; }
+  .judge-v2 .inspection-title-row > div { order: 1; }
+  .judge-v2 .inspection-title-row > .inspection-back { order: 2; }
+
+  .app-shell.judge-v2[data-challenge="selection"] .app-header {
+    min-height: 126px;
+    padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
+  }
+  .app-shell.judge-v2[data-challenge="selection"] .brand { gap: 12px; }
+  .app-shell.judge-v2[data-challenge="selection"] .brand img { width: 62px; height: 62px; }
+  .app-shell.judge-v2[data-challenge="selection"] .brand h1 { font-size: 28px; }
+  .app-shell.judge-v2[data-challenge="selection"] .brand p,
+  .app-shell.judge-v2[data-challenge="selection"] .brand small { display: none; }
+  .app-shell.judge-v2[data-challenge="selection"] .session { align-self: start; }
+  .app-shell.judge-v2[data-challenge="selection"] .session span { display: block; color: #fff; font-size: 11px; }
+  .app-shell.judge-v2[data-challenge="selection"] .session button { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.9); }
+}
+
+@media (max-width: 560px) {
+  .judge-v2 .team-screen { position: relative; padding: 24px 24px 30px; }
+  .judge-v2 .team-navigation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    min-height: 54px;
+    margin-bottom: 12px;
+  }
+  .judge-v2 .team-navigation h2 { color: #0d638b; font-size: 26px; line-height: 1.1; }
+  .judge-v2 .team-navigation #teamHomeBtn,
+  .judge-v2 .team-navigation #teamSearchBtn { display: none; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header {
+    position: relative;
+    min-height: 126px;
+    padding: calc(16px + env(safe-area-inset-top)) 18px 16px;
+  }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand { gap: 8px; min-width: 0; padding-right: 70px; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand { position: relative; z-index: 1; flex: 1 1 auto; max-width: calc(100% - 78px); }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand { margin-left: 0 !important; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand > div { min-width: 0; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand img { width: 58px; height: 58px; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand h1 { overflow: visible; font-size: 22px; line-height: 1.05; white-space: nowrap; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand p { display: block; color: #0d638b; font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .brand small { display: block; color: #0d638b; font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .session { position: absolute; top: 28px; right: 18px; align-self: start; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .session { z-index: 3; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .session button { display: none; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .session span { display: block; color: #fff; font-size: 14px; }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .header-back {
+    top: 58px;
+    right: 18px;
+    left: auto;
+    width: 62px;
+    height: 62px;
+    min-height: 62px;
+    border: 0;
+    border-radius: 50%;
+    color: #6dcdd0;
+    background: transparent;
+    z-index: 4;
+    pointer-events: auto;
+  }
+  .app-shell.judge-v2 .header-back {
+    position: absolute;
+    top: 58px;
+    right: 18px;
+    left: auto;
+  }
+  .app-shell.judge-v2:not([data-challenge="selection"]) .home-icon { width: 42px; height: 42px; }
+  .judge-v2 #teamSearchBox {
+    display: grid !important;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 47%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .judge-v2 #teamSearchBox::before {
+    position: absolute;
+    z-index: 1;
+    top: 18px;
+    right: 24px;
+    width: 13px;
+    height: 13px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    content: '';
+  }
+  .judge-v2 #teamSearchBox::after {
+    position: absolute;
+    z-index: 1;
+    top: 34px;
+    right: 17px;
+    width: 10px;
+    height: 4px;
+    border-radius: 4px;
+    background: #fff;
+    content: '';
+    transform: rotate(45deg);
+    transform-origin: left center;
+  }
+  .judge-v2 #teamSearchBox > span { display: none; }
+  .judge-v2 #teamSearchBox input {
+    min-height: 58px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 18px;
+    color: #63758c;
+    background: #ededed;
+    font-size: 22px;
+  }
+  .judge-v2 .progress-block { padding: 0 0 10px; border: 0; box-shadow: none; }
+  .judge-v2 .progress-block > div:first-child { font-size: 18px; }
+  .judge-v2 .progress-block > div:first-child strong { display: none; }
+  .judge-v2 .progress-track { height: 11px; margin-top: 8px; background: #ededed; }
+  .judge-v2 .progress-track span { background: #6dcdd0; }
+  .judge-v2 .team-list {
+    gap: 0;
+    margin-top: 12px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .judge-v2 .team-card {
+    min-width: 0;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: repeat(7, auto);
+    gap: 0 12px;
+    padding: 18px 0 24px;
+    border: 0;
+    border-bottom: 1px solid #ededed;
+    overflow: visible;
+    background: #fff;
+  }
+  .judge-v2 .team-card:nth-child(even) { background: #fff; }
+  .judge-v2 .team-card > .team-order {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    width: 46px;
+    height: 46px;
+    margin-top: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #0d638b;
+    background: #ededed;
+    font-size: 20px;
+  }
+  .judge-v2 .team-card.has-transport > .team-order { grid-row: 1 / span 7; }
+  .judge-v2 .team-card > .team-cell,
+  .judge-v2 .team-card > .team-transport-note { grid-column: 2; }
+  .judge-v2 .team-card > .team-cell-table { grid-row: 2; }
+  .judge-v2 .team-card > .team-cell-number { grid-row: 3; }
+  .judge-v2 .team-card > .team-cell-name { grid-column: 2; grid-row: 1; }
+  .judge-v2 .team-card > .team-cell:nth-of-type(4) { grid-row: 4; }
+  .judge-v2 .team-card > .team-cell:nth-of-type(5) { grid-row: 5; }
+  .judge-v2 .team-card > .team-cell:nth-of-type(6) { grid-row: 6; }
+  .judge-v2 .team-card.has-transport > .team-transport-note { grid-row: 6; }
+  .judge-v2 .team-card.has-transport > .team-score-cell { grid-row: 7; }
+  .judge-v2 .judge-v2-team-row .team-cell { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 28px; align-items: baseline; }
+  .judge-v2 .judge-v2-team-row .team-transport-note { grid-template-columns: max-content max-content; column-gap: 12px; row-gap: 0; align-items: baseline; }
+  .judge-v2 .judge-v2-team-row .team-cell > span { display: block; color: #929292; font-size: 20px; font-weight: 500; text-transform: none; }
+  .judge-v2 .judge-v2-team-row .team-cell > b { display: block; overflow: visible; color: #0d638b; font-size: 20px; font-weight: 500; white-space: normal; }
+  .judge-v2 .judge-v2-team-row .team-score-values { display: grid; gap: 0; min-width: 0; }
+  .judge-v2 .judge-v2-team-row .team-score-values > b { overflow: visible; color: #0d638b; font-size: 20px; font-weight: 500; white-space: normal; }
+  .judge-v2 .judge-v2-team-row .team-score-cell .team-final-score { grid-column: 1 / -1; grid-template-columns: max-content minmax(0, 1fr); gap: 28px; color: #929292; font-size: 20px; font-weight: 500; text-transform: none; white-space: normal; }
+  .judge-v2 .judge-v2-team-row .team-final-score b { color: #0d638b; font-size: 20px; font-weight: 500; }
+  .judge-v2 .judge-v2-team-row .team-transport-note > span,
+  .judge-v2 .judge-v2-team-row .team-transport-note > b { min-width: 0; }
+  .judge-v2 .judge-v2-team-row .team-cell-name > b { font-weight: 800; }
+  .judge-v2 .judge-v2-team-row .team-cell-name > span { display: none; }
+  .judge-v2 .judge-v2-team-row .inspection-chip {
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    color: #0d638b;
+    background: transparent;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .judge-v2 .judge-v2-team-row .team-actions { grid-column: 2; grid-row: 7; display: block; margin-top: 18px; text-align: center; }
+  .judge-v2 .judge-v2-team-row .team-transport-note ~ .team-actions { grid-row: 8; }
+  .judge-v2 .judge-v2-team-row .team-actions button { min-width: 150px; min-height: 58px; padding: 0 28px; border-radius: 999px; font-size: 22px; }
+  .judge-v2 .inspection-header { padding: 10px 12px 8px; }
+  .judge-v2 .inspection-team-row { grid-template-columns: 36px minmax(0, 1fr) 46px; gap: 10px; }
+  .judge-v2 .inspection-team-order { width: 36px; height: 36px; font-size: 18px; }
+  .judge-v2 .inspection-team-copy { gap: 6px; }
+  .judge-v2 .inspection-team-copy strong { font-size: 18px; }
+  .judge-v2 .inspection-team-copy span { font-size: 15px; }
+  .judge-v2 .inspection-team-copy b { margin-left: 10px; }
+  .judge-v2 .skip-team-button { width: 46px; height: 46px; min-height: 46px; font-size: 0; line-height: 0; }
+  .judge-v2 .inspection-card { padding: 0 12px; border: 0; border-radius: 0; box-shadow: none; }
+  .judge-v2 .inspection-row { min-height: 76px; padding: 12px 0; gap: 10px; }
+  .judge-v2 .inspection-copy h3 { font-size: 19px; }
+  .judge-v2 .inspection-copy p { margin-top: 5px; font-size: 14px; }
+  .judge-v2 .inspection-card .segmented { grid-template-columns: repeat(2, minmax(82px, 1fr)); gap: 10px; }
+  .judge-v2 .inspection-card .segmented button { min-height: 56px; padding-inline: 14px; border-radius: 999px; font-size: 17px; }
+  .judge-v2 .inspection-weight-input { width: min(132px, 36vw); }
+  .judge-v2 .inspection-weight-input input { min-height: 56px; border: 1px solid #222; background: #fff; font-size: 20px; text-align: center; }
+  .judge-v2 .inspection-weight-input span { font-size: 18px; }
+  .judge-v2 .inspection-timer { min-height: 390px; padding: 28px 12px 16px; gap: 18px; }
+  .judge-v2 .inspection-timer span { font-size: 15px; }
+  .judge-v2 .inspection-timer strong { font-size: clamp(76px, 19vw, 112px); }
+  .judge-v2 .inspection-timer-actions { width: min(100%, 360px); gap: 10px; }
+  .judge-v2 .inspection-timer-actions button { min-height: 52px; border-radius: 999px; font-size: 17px; }
+  .judge-v2 .inspection-actions { justify-content: space-between; padding: 42px 20px 20px; }
+  .judge-v2 .inspection-actions button { min-width: 116px; min-height: 56px; border-radius: 999px; font-size: 20px; }
+}
+
+@media (max-width: 380px) {
+  .judge-v2 .inspection-timer {
+    min-height: 220px;
+    padding: 10px 6px 6px;
+    gap: 6px;
+  }
+
+  .judge-v2 .inspection-timer strong {
+    font-size: clamp(48px, 15vw, 72px);
+  }
+
+  .judge-v2 .inspection-timer-actions {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .judge-v2 .inspection-timer-actions button {
+    min-width: 0;
+    padding-inline: 4px;
+    font-size: 14px;
+  }
+
+  .judge-v2 .inspection-actions {
+    padding: 12px 12px 8px;
+  }
+
+  .judge-v2 .inspection-actions button {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 16px;
+  }
+
+  .judge-v2 .judge-v2-team-row .team-transport-note { column-gap: 8px; }
+  .judge-v2 .judge-v2-team-row .team-transport-note > span,
+  .judge-v2 .judge-v2-team-row .team-transport-note > b { font-size: 18px; }
+}
+
+/* C1 portrait keeps the inspection controls in one readable column.  This
+   is isolated from the approved landscape two-column treatment above. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2[data-challenge="1"] .inspection-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto 40px;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-card {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: 0;
+    padding: 10px 18px 0;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-card .inspection-row {
+    min-height: 0;
+    padding: 12px 0;
+    border: 0;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-timer {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 12px 18px 8px;
+    border: 0;
+    background: transparent;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-timer strong {
+    align-self: center;
+    max-width: 100%;
+    font-size: clamp(148px, min(22vw, 18vh), 190px);
+    white-space: nowrap;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-timer-actions {
+    align-self: end;
+    width: min(100%, 420px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-timer-actions button {
+    min-height: clamp(58px, 7vh, 70px);
+    padding-inline: 14px;
+    font-size: clamp(15px, 2vw, 20px);
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .inspection-actions {
+    grid-column: 1;
+    grid-row: 4;
+    width: 100%;
+    margin: 0;
+    padding: 6px 18px 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-actions button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .judge-v2[data-challenge="1"] .inspection-layout > .status-line {
+    grid-column: 1;
+    grid-row: 5;
+  }
+}
+
+/* Keep the inspection navigation balanced at every responsive width. */
+.judge-v2 .inspection-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-self: stretch;
+  justify-content: initial;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.judge-v2 .inspection-actions button {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* The Canva landscape reference keeps the scoring field readable beside
+     the summary. The legacy cqh sizing can collapse it below touch size on
+     short tablets/phones, so v2 uses the available column width here. */
+  .app-shell.judge-v2:not([data-challenge="selection"]) .header-back {
+    position: absolute;
+    top: 30px;
+    right: 18px;
+    left: auto;
+    width: 46px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    z-index: 4;
+    pointer-events: auto;
+  }
+
+  .app-shell.judge-v2:not([data-challenge="selection"]) .app-header .session button {
+    display: none;
+  }
+
+  .app-shell.judge-v2:not([data-challenge="selection"]) .home-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .app-shell.judge-v2 .c2-field { width: min(100%, 220px); }
+}
+
+/* The competition chooser is a single-screen entry point on phones.  Size
+   its content from the available viewport instead of allowing the fixed
+   artwork height and gap to create an unnecessary vertical scroll. */
+.judge-v2.app-shell[data-challenge="selection"] {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.judge-v2 .selection-screen {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: clamp(8px, 2dvh, 20px) clamp(12px, 4vw, 22px) calc(8px + env(safe-area-inset-bottom));
+}
+
+.judge-v2 .selection-screen .competition-options {
+  width: 100%;
+  max-height: 100%;
+  gap: clamp(8px, 2dvh, 22px);
+}
+
+.judge-v2 .selection-screen .competition-option {
+  width: min(84%, 360px);
+}
+
+.judge-v2 .selection-screen .mission-visual {
+  height: clamp(100px, 18dvh, 190px);
+}
+
+.judge-v2 .selection-screen .competition-option-copy {
+  min-height: clamp(62px, 10dvh, 96px);
+  padding: clamp(6px, 1.2dvh, 12px) 10px;
+}
+
+/* Tablet portrait competition chooser.  It keeps the two reference cards
+   compact and centered instead of inheriting the desktop two-column layout. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2.app-shell[data-challenge="selection"] .app-header {
+    min-height: 104px;
+    padding: calc(12px + env(safe-area-inset-top)) clamp(24px, 5vw, 64px) 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .brand {
+    gap: 12px;
+    min-width: 0;
+    margin-left: 0 !important;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .brand img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .brand h1 {
+    overflow: hidden;
+    font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .brand p,
+  .judge-v2.app-shell[data-challenge="selection"] .brand small {
+    display: none;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .session {
+    display: grid;
+    justify-items: end;
+    gap: 6px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .session span {
+    display: block;
+    color: #fff;
+    font-size: clamp(13px, 1.8vw, 18px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .session button {
+    display: block;
+    min-height: 36px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 7px;
+    color: #fff;
+    background: transparent;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen {
+    align-items: center;
+    padding: clamp(18px, 3vh, 34px) clamp(24px, 6vw, 72px) calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-options {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 500px);
+    max-width: 500px;
+    gap: clamp(24px, 5vh, 58px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option {
+    width: min(100%, 430px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .mission-visual {
+    height: clamp(144px, 22dvh, 230px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option-copy {
+    min-height: clamp(68px, 10dvh, 94px);
+    border-radius: 24px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option-copy strong {
+    font-size: clamp(21px, 3.3vw, 29px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option-copy > span {
+    font-size: clamp(16px, 2.2vw, 21px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .judge-v2.app-shell[data-challenge="selection"] .app-header {
+    min-height: 88px;
+    padding: calc(6px + env(safe-area-inset-top)) 12px 7px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .brand {
+    gap: 7px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .brand img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .brand h1 {
+    font-size: 23px;
+  }
+
+  .judge-v2 .selection-screen {
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .judge-v2 .selection-screen .competition-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .judge-v2 .selection-screen .competition-option {
+    width: 100%;
+  }
+
+  .judge-v2 .selection-screen .mission-visual {
+    height: min(30dvh, 122px);
+  }
+
+  .judge-v2 .selection-screen .competition-option-copy {
+    min-height: 64px;
+    border-radius: 22px;
+  }
+
+  .judge-v2 .selection-screen .competition-option-copy strong {
+    font-size: 18px;
+  }
+
+  .judge-v2 .selection-screen .competition-option-copy > span {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) and (orientation: portrait) {
+  .judge-v2 .selection-screen .mission-visual {
+    height: clamp(92px, 17dvh, 132px);
+  }
+
+  .judge-v2 .selection-screen .competition-option-copy strong {
+    font-size: 20px;
+  }
+
+  .judge-v2 .selection-screen .competition-option-copy > span {
+    font-size: 15px;
+  }
+}
+
+/* Balance the two selection groups without changing their existing DOM or
+   artwork.  Tablet portrait keeps one column; landscape uses equal columns. */
+@media (min-width: 561px) and (orientation: portrait) {
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-options {
+    align-content: center;
+    justify-items: center;
+    gap: clamp(24px, 4vh, 40px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option {
+    gap: 10px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .mission-visual {
+    height: clamp(180px, 22dvh, 230px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option-copy {
+    min-height: 96px;
+    height: 96px;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-options {
+    align-content: center;
+    justify-items: stretch;
+    width: min(100%, 900px);
+    max-width: 900px;
+    gap: clamp(20px, 3vw, 32px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .mission-visual {
+    height: clamp(180px, 24dvh, 210px);
+  }
+
+  .judge-v2.app-shell[data-challenge="selection"] .selection-screen .competition-option-copy {
+    min-height: 96px;
+    height: 96px;
+  }
+}
+
+/* Keep the dark C2 header readable on narrow screens where the shared
+   mobile rules otherwise recolor the kicker and subtitle blue. */
+.app-shell.judge-v2[data-challenge="2"] .app-header .brand p,
+.app-shell.judge-v2[data-challenge="2"] .app-header .brand small {
+  color: rgba(255, 255, 255, .94);
+}
+
+/* Landscape tablets: keep the application chrome fixed and let only the
+   roster body scroll.  The reference layout uses a real table on tablets,
+   with centered values and a two-line transport heading. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) > .top-stack {
+    flex: 0 0 auto;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) > #teamScreen:not([hidden]) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: 12px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+  .judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-content: start;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .brand {
+    grid-column: 1;
+    justify-self: start;
+    margin-left: 0 !important;
+    direction: ltr;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .session {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 3;
+    align-self: start;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .app-header .session button {
+    display: none;
+  }
+
+  .judge-v2.app-shell:not([data-challenge="selection"]) .header-back {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    left: auto !important;
+    z-index: 2;
+    transform: translateY(-18%);
+  }
+
+  .judge-v2 .team-table-head,
+  .judge-v2 .team-card {
+    text-align: center;
+  }
+
+  .judge-v2 .team-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    align-items: center;
+    justify-items: center;
+    line-height: 1.05;
+  }
+
+  .judge-v2 .team-table-head span {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: normal;
+    text-align: center;
+  }
+
+  .judge-v2 .team-card > .team-order,
+  .judge-v2 .team-card > .team-cell,
+  .judge-v2 .team-card > .team-actions {
+    justify-self: stretch;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .judge-v2 .team-cell > span,
+  .judge-v2 .team-cell > b,
+  .judge-v2 .team-score-values,
+  .judge-v2 .team-actions {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .judge-v2 .team-cell-number b,
+  .judge-v2 .team-cell-table b {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+    font-size: clamp(10px, 1vw, 14px);
+  }
+
+  .judge-v2 .team-cell-name b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .judge-v2 .team-transport-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.05;
+  }
+
+  .judge-v2 .team-transport-note > span,
+  .judge-v2 .team-transport-note > b {
+    display: block;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .judge-v2 .team-transport-note > span,
+  .judge-v2 .team-table-head[data-challenge="1"] span:nth-child(7),
+  .judge-v2 .team-table-head[data-challenge="2"] span:nth-child(6) {
+    width: 92px;
+    max-width: 92px;
+    white-space: normal;
+  }
+
+  .judge-v2 .team-score-values {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+  }
+
+  .judge-v2 .team-not-qualified-icon {
+    margin-inline: auto !important;
+  }
+
+  .judge-v2[data-challenge="1"] .team-table-head,
+  .judge-v2[data-challenge="1"] .team-card {
+    grid-template-columns: minmax(0, .55fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .judge-v2[data-challenge="2"] .team-table-head,
+  .judge-v2[data-challenge="2"] .team-card {
+    grid-template-columns: minmax(0, .55fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto 40px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .inspection-card {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    align-self: start;
+    align-content: start;
+    grid-template-rows: max-content;
+    padding: 8px 12px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .timer-card {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    align-self: stretch;
+    padding: 16px 12px;
+    gap: 12px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-card .inspection-row {
+    min-height: 0;
+    padding: 12px 0;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-card .inspection-copy h3 {
+    font-size: 18px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-card .inspection-copy p {
+    font-size: 13px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-card .inspection-weight-input {
+    width: min(150px, 32vw);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-timer strong {
+    font-size: clamp(58px, 9vw, 92px);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-timer-actions {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-timer-actions button {
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: clamp(12px, 1.4vw, 16px);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .inspection-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .inspection-card {
+    grid-column: 2;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .timer-card {
+    grid-column: 1;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .inspection-actions {
+    grid-column: 2;
+    grid-template-columns: max-content max-content;
+    justify-content: space-between;
+    justify-self: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .inspection-actions button {
+    width: auto;
+    min-width: 96px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout {
+    grid-template-rows: auto minmax(0, 1fr) max-content 40px;
+    align-content: stretch;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .timer-card {
+    min-height: 0;
+    align-content: center;
+    border-right: 1px solid var(--line);
+    border-radius: 8px 0 0 8px;
+    padding-inline: clamp(14px, 2vw, 28px);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-timer strong {
+    font-size: clamp(88px, min(12vw, 15vh), 150px);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-timer-actions {
+    width: min(100%, 420px);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-timer-actions button {
+    min-height: clamp(48px, 6vh, 64px);
+    padding-inline: clamp(8px, 1.2vw, 18px);
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .inspection-card {
+    align-self: start;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-layout > .inspection-actions {
+    align-self: start;
+    margin-top: 12px;
+  }
+
+  .judge-v2[data-challenge="2"] .inspection-team-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .judge-v2[data-challenge="2"] .skip-team-button {
+    justify-self: end;
+  }
+}
+
+/* C1 Logistics Supply pastel theme. Keep every declaration challenge-scoped
+   so the C2 surface and shared Selection screen remain unchanged. */
+.judge-v2[data-challenge="1"] {
+  --c1-header: #bceef0;
+  --c1-header-text: #173b53;
+  --c1-page: #ffffff;
+  --c1-surface: #ffffff;
+  --c1-divider: #dce8ed;
+  --c1-final: #fff3d6;
+  --c1-signature: #f0f5f7;
+  --c1-confirm: #287e69;
+  --c1-deduction: #c83d53;
+  --c1-muted: #526c7b;
+  color: var(--c1-header-text);
+  background: var(--c1-page);
+}
+
+@media (min-width: 561px) {
+  .judge-v2.app-shell[data-challenge="1"] .app-header {
+  display: flex;
+  grid-template-columns: none;
+  min-height: 72px;
+  color: var(--c1-header-text);
+  background: var(--c1-header);
+  border-bottom: 1px solid var(--c1-divider);
+  box-shadow: 0 3px 14px rgba(23, 59, 83, .12);
+}
+
+.judge-v2.app-shell[data-challenge="1"] .app-header .brand h1,
+.judge-v2.app-shell[data-challenge="1"] .app-header .brand p,
+.judge-v2.app-shell[data-challenge="1"] .app-header .brand small,
+.judge-v2.app-shell[data-challenge="1"] .app-header .session span {
+  color: var(--c1-header-text);
+}
+
+.judge-v2.app-shell[data-challenge="1"] .app-header .session span {
+  margin-right: 12px;
+  font-size: clamp(20px, 2.2vw, 22px);
+  font-weight: 700;
+}
+
+.judge-v2[data-challenge="1"] .app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+  .judge-v2.app-shell[data-challenge="1"] .app-header .brand {
+  order: 1;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin-left: 0 !important;
+}
+
+  .judge-v2.app-shell[data-challenge="1"] .app-header .session {
+  order: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+  .judge-v2.app-shell[data-challenge="1"] .app-header .session button {
+  display: none;
+}
+
+  .judge-v2.app-shell[data-challenge="1"] .app-header .header-back {
+  order: 3;
+  position: relative;
+  inset: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+}
+}
+
+.judge-v2[data-challenge="1"] .screen,
+.judge-v2[data-challenge="1"] .flow-screen {
+  background: var(--c1-page);
+}
+
+.judge-v2[data-challenge="1"] .team-list,
+.judge-v2[data-challenge="1"] .team-table-head,
+.judge-v2[data-challenge="1"] .team-card {
+  border-color: var(--c1-divider);
+  background: var(--c1-surface);
+}
+
+.judge-v2[data-challenge="1"] .team-card:nth-child(even) {
+  background: #ffffff;
+}
+
+.judge-v2[data-challenge="1"] .inspection-header,
+.judge-v2[data-challenge="1"] .inspection-card,
+.judge-v2[data-challenge="1"] .c1-scoring-panel,
+.judge-v2[data-challenge="1"] .c1-review-summary {
+  color: var(--c1-header-text);
+  background: var(--c1-surface);
+  border-color: var(--c1-divider);
+}
+
+.judge-v2[data-challenge="1"] .compact-flow-layout > .inspection-header,
+.judge-v2[data-challenge="1"] .c1-scoring-panel,
+.judge-v2[data-challenge="1"] .c1-scoring-panel .mini-stat,
+.judge-v2[data-challenge="1"] .c1-score-summary {
+  background: #fff;
+}
+
+.judge-v2[data-challenge="1"] .c1-scoring-panel .c1-scoring-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.judge-v2[data-challenge="1"] .c1-scoring-panel .c1-scoring-heading > span {
+  min-width: 0;
+}
+
+.judge-v2[data-challenge="1"] .c1-scoring-panel .c1-scoring-heading > small {
+  flex: 0 0 auto;
+  color: var(--c1-muted);
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.judge-v2[data-challenge="1"] .c1-score-summary .summary-row {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.judge-v2[data-challenge="1"] .c1-score-summary .summary-row span,
+.judge-v2[data-challenge="1"] .c1-score-summary .summary-row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.judge-v2[data-challenge="1"] .c1-score-summary .summary-row strong {
+  flex: 0 1 auto;
+  text-align: right;
+}
+
+.judge-v2[data-challenge="1"] .inspection-copy h3,
+.judge-v2[data-challenge="1"] .c1-review-facts dt,
+.judge-v2[data-challenge="1"] .c1-review-facts dd,
+.judge-v2[data-challenge="1"] .summary-row span,
+.judge-v2[data-challenge="1"] .summary-row strong {
+  color: var(--c1-header-text);
+}
+
+.judge-v2[data-challenge="1"] .inspection-copy p,
+.judge-v2[data-challenge="1"] .c1-review-facts dt {
+  color: var(--c1-muted);
+}
+
+.judge-v2[data-challenge="1"] .inspection-row,
+.judge-v2[data-challenge="1"] .summary-row {
+  border-color: var(--c1-divider);
+}
+
+.judge-v2[data-challenge="1"] .c1-review-total {
+  color: var(--c1-header-text);
+  background: var(--c1-final);
+}
+
+.judge-v2[data-challenge="1"] .c1-review-total strong,
+.judge-v2[data-challenge="1"] .c1-review-facts dd {
+  color: var(--c1-header-text);
+}
+
+.judge-v2[data-challenge="1"] .deduction,
+.judge-v2[data-challenge="1"] .c1-violations-bar .deduction {
+  color: var(--c1-deduction);
+}
+
+.judge-v2[data-challenge="1"] #confirmC1Btn,
+.judge-v2[data-challenge="1"] #confirmFinalBtn,
+.judge-v2[data-challenge="1"] .c1-signature-dialog #c1SignatureOkBtn {
+  background: var(--c1-confirm);
+}
+
+.judge-v2[data-challenge="1"] .c1-signature-preview button,
+.judge-v2[data-challenge="1"] .c1-signature-dialog[open],
+.judge-v2[data-challenge="1"] .c1-signature-surface {
+  background: var(--c1-signature);
+  border-color: var(--c1-divider);
+}
+
+.judge-v2[data-challenge="1"] .c1-review-facts dd {
+  font-size: clamp(28px, 3.2vw, 36px);
+}
+
+.judge-v2[data-challenge="1"] .c1-review-total strong {
+  font-size: clamp(52px, 5.5vw, 60px);
+}
+
+.judge-v2[data-challenge="1"] .c1-review-content .flow-actions button,
+.judge-v2[data-challenge="1"] .c1-review-content > .flow-actions button {
+  font-size: clamp(20px, 2vw, 22px);
+}
+
+/* Practice portal framing: keep the search field from covering round confirmation. */
+.judge-v2.app-shell:has(> #teamScreen:not([hidden])) .team-navigation:has(#roundConfirmation:not([hidden])) #teamSearchBox { position: static; grid-column: 1 / -1; width: min(100%, 260px); justify-self: end; }

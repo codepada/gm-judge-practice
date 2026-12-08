@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>GM Judge Practice</title><link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+<header><strong>GM Judge Practice</strong> <span>International practice · Not official</span><button type="button" id="menu" hidden>Competitions</button><button type="button" id="signOut" hidden>Sign out</button></header>
+<main id="portal">
+  <section id="login"><h1>Judge ID</h1><p>Use js01–js08 for Jr. Science or r4ma01–r4ma08 for R4M Advanced. Do not enter a competition password.</p>
+    <form><label>Judge ID <input id="judgeId" autocomplete="off" required></label><label>Practice code <input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label><button>Sign in</button></form>
+    <p id="loginError" role="alert"></p>
+  </section>
+  <section id="choose" hidden><h1>Choose a competition</h1><p id="who"></p>
+    <button type="button" data-open="science">Jr. Science</button>
+    <button type="button" data-open="r4m">R4M Advanced · 11 missions</button>
+    <p>Four more competitions will be added later. Scores and drafts are kept in this tab only.</p>
+  </section>
+</main>
+<div id="frames"></div>
+<script type="module" src="./portal.js"></script>
+</body></html>

@@ -1,0 +1,18 @@
+:root {
+  --jr-ink: #173b53;
+  --jr-muted: #607789;
+  --jr-page: #f4f8fa;
+  --jr-surface: #fff;
+  --jr-line: #cbd9df;
+  --jr-c1-header: #bceef0;
+  --jr-c1-accent: #167c86;
+  --jr-c2-header: #5febef;
+  --jr-c2-accent: #0b8fa8;
+  --jr-danger: #b33142;
+  --jr-success: #19734d;
+  --jr-radius: 12px;
+  --jr-shadow: 0 3px 14px rgb(40 69 84 / 12%);
+  --jr-gutter: clamp(12px, 3vw, 30px);
+  --jr-header-height: 76px;
+  --jr-footer-height: 58px;
+}

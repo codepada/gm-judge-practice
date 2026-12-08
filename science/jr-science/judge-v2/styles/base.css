@@ -1,0 +1,27 @@
+*, *::before { box-sizing: border-box; }
+
+html:has(body.judge-v2-body) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.judge-v2-body {
+  min-width: 320px;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  color: var(--jr-ink);
+  background: var(--jr-page);
+  font: 15px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+  overscroll-behavior: none;
+}
+
+[hidden] { display: none; }
+button, input, textarea { font: inherit; }
+button { min-height: 40px; border: 1px solid transparent; border-radius: 9px; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f0a300; outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.app-message:not([hidden]) { display: grid; place-content: center; min-height: 100dvh; padding: 24px; text-align: center; }

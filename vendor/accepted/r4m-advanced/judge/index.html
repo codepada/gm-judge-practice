@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>R4M Advanced Scoring</title>
+    <script>
+      try {
+        const params = new URLSearchParams(location.search);
+        if (params.get('embedded') === '1' && params.get('review') === '1') document.documentElement.classList.add('embedded-review');
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/gm-judge-practice/vendor/accepted/r4m-advanced/judge/style.css?v=r4m-fixed-authority-2026-11-17" />
+<link rel="stylesheet" href="/gm-judge-practice/vendor/accepted/r4m-responsive.css?v=r4m-responsive-v14">
+<link rel="stylesheet" href="/gm-judge-practice/vendor/accepted/signature-pad.css">
+<script src="/gm-judge-practice/vendor/accepted/signature-pad.js?practice=1.0.2"></script>
+</head>
+  <body>
+    <section id="initializationPage" class="page login-page">
+      <div class="panel login-panel">
+        <p class="kicker">R4M Advanced Scoring</p>
+        <h1>Judge Assignment</h1>
+        <p id="initializationStatus" role="status" aria-live="polite">Loading judge assignment...</p>
+        <p id="initializationError" class="error" role="alert" hidden></p>
+        <button id="initializationRetry" type="button" hidden disabled>Retry</button>
+      </div>
+    </section>
+    <section id="loginPage" class="page login-page" hidden>
+      <form id="loginForm" class="panel login-panel">
+        <p class="kicker">R4M Advanced Scoring</p>
+        <h1>Judge Login</h1>
+        <label>Judge ID<input id="loginId" autocomplete="username" /></label>
+        <label>PIN<input id="loginPin" autocomplete="current-password" type="password" /></label>
+        <button type="submit">Login</button>
+        <p id="loginError" class="error"></p>
+      </form>
+    </section>
+
+    <section id="teamPage" class="page r4m-advanced-judge" hidden>
+      <header class="topbar r4m-advanced-header">
+        <div class="r4m-advanced-brand">
+          <img src="/gm-judge-practice/vendor/accepted/assets/r4m_logo.png" alt="R4M" />
+          <div class="r4m-title-line">
+            <h1 id="competitionTitle">R4M Advanced</h1>
+            <p id="competitionArea" class="r4m-competition-area">Competition Area not specified</p>
+          </div>
+        </div>
+        <div class="session-box">
+          <strong id="judgeName">-</strong>
+          <button id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+      <section class="team-list-toolbar" aria-label="Team list controls">
+        <label class="team-search-label" for="teamSearch">Search teams</label>
+        <input id="teamSearch" class="team-search" type="search" autocomplete="off" placeholder="Table number, team number or team name" />
+        <p id="teamCounts" class="team-counts" aria-live="polite"></p>
+      </section>
+      <main id="teamList" class="team-list"></main>
+      <p id="teamStatus" class="workflow-status" hidden></p>
+    </section>
+
+    <section id="scoringPage" class="page scoring-page" hidden>
+      <header class="topbar r4m-advanced-header dashboard-header">
+        <button id="dashboardHomeBtn" class="r4m-home-button home-icon-btn" type="button" aria-label="Home to Team List">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/gm-judge-practice/vendor/accepted/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/gm-judge-practice/vendor/accepted/></svg>
+        </button>
+        <div class="r4m-advanced-brand">
+          <img src="/gm-judge-practice/vendor/accepted/assets/r4m_logo.png" alt="R4M" />
+          <div class="r4m-title-line">
+            <h1>R4M Advanced</h1>
+            <p id="scoreCompetitionArea" class="r4m-competition-area">Competition Area not specified</p>
+          </div>
+        </div>
+        <div class="session-box dashboard-session-box">
+          <strong id="dashboardJudgeName">-</strong>
+        </div>
+      </header>
+      <header class="score-header">
+        <button id="backBtn" type="button" class="secondary dashboard-team-back" aria-label="Back to Team List">Back</button>
+        <div class="team-grid">
+          <div class="info-cell dashboard-order-cell"><div class="info-label">Order</div><div id="dashboardOrder" class="info-value" aria-label="Team order">-</div></div>
+          <div class="info-cell dashboard-field-cell">
+            <div class="info-label">Field</div>
+            <div id="competitionField" class="info-value">-</div>
+          </div>
+          <div class="info-cell dashboard-table-cell">
+            <div class="info-label">Table Number</div>
+            <div id="seatNumber" class="info-value">-</div>
+          </div>
+          <div class="info-cell dashboard-team-number-cell">
+            <div class="info-label">Team Number</div>
+            <div id="teamNumber" class="info-value">-</div>
+          </div>
+          <div class="info-cell team-name-cell">
+            <div class="info-label">Team Name</div>
+            <div id="teamName" class="info-value team-name">-</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="score-toolbar">
+        <div class="score-status-stack">
+          <p id="submitState" class="workflow-status"></p>
+          <p id="draftSyncState" class="workflow-status" role="status" aria-live="polite"></p>
+          <small id="officialScoreReference" class="official-score-reference" hidden></small>
+          <small id="correctionDraftLabel" class="correction-draft-label" hidden>Correction Draft Score · Not Submitted</small>
+        </div>
+        <p id="dashboardSubmitRestriction" class="dashboard-submit-restriction" role="status" hidden>Official submission is disabled while R4M rule approval is pending.</p>
+        <div id="m2ReviewGuidance" class="m2-review-guidance" hidden>
+          <p id="m2ReviewDetails" role="status" aria-live="polite"></p>
+          <button id="reviewM2Button" type="button" aria-describedby="m2ReviewDetails">Review M2</button>
+        </div>
+      </section>
+
+      <main class="score-layout">
+        <nav id="dashboardNavigation" class="dashboard-navigation" aria-label="Scoring dashboard">
+          <div class="dashboard-tabs" role="group" aria-label="Scoring views">
+            <button type="button" data-dashboard-view="main" class="active">Main Scoring</button>
+            <button type="button" data-dashboard-view="lottery">Car Lottery</button>
+            <button type="button" data-dashboard-view="inspection">Inspection</button>
+          </div>
+          <section class="dashboard-penalty-control dashboard-penalty-5">
+            <button type="button" class="dashboard-penalty-label" data-open-penalty-categories>Violations ALL</button>
+          </section>
+          <section class="dashboard-penalty-control dashboard-penalty-50">
+            <span>Violations 50P</span>
+            <div class="dashboard-counter">
+              <button type="button" data-dashboard-penalty-counter="platformExtensionCount" data-delta="-1" aria-label="Decrease existing 50P count">−</button>
+              <strong id="dashboard50Count">0</strong>
+              <button type="button" data-dashboard-penalty-counter="platformExtensionCount" data-delta="1" aria-label="Increase existing 50P count">+</button>
+            </div>
+          </section>
+          <div class="dashboard-submit-area">
+            <strong id="dashboardTotalScore">0 P</strong>
+            <button id="dashboardSubmitButton" type="button" class="dashboard-official-submit-button" hidden disabled aria-describedby="dashboardSubmitRestriction">Submit</button>
+            <button type="button" data-dashboard-view="summary" class="dashboard-submit-button dashboard-summary-button">Summary</button>
+          </div>
+        </nav>
+        <div class="dashboard-content" id="dashboardContent">
+          <section id="dashboardMainView" class="dashboard-view active" data-dashboard-panel="main" aria-label="Main Scoring">
+            <div id="missionGrid" class="mission-grid"></div>
+          </section>
+          <section id="dashboardLotteryView" class="dashboard-view" data-dashboard-panel="lottery" hidden aria-label="Car Lottery"></section>
+          <section id="dashboardM2View" class="dashboard-view" data-dashboard-panel="m2" hidden aria-label="Mission 2: AI Smart Parking"></section>
+          <section id="dashboardM3View" class="dashboard-view" data-dashboard-panel="m3" hidden aria-label="Mission 3: Ambulances and Patients"></section>
+          <section id="dashboardM4View" class="dashboard-view" data-dashboard-panel="m4" hidden aria-label="Mission 4: Electric Vehicles"></section>
+          <section id="dashboardM5View" class="dashboard-view" data-dashboard-panel="m5" hidden aria-label="Mission 5: Waste Batteries"></section>
+          <section id="dashboardM6View" class="dashboard-view" data-dashboard-panel="m6" hidden aria-label="Mission 6: Beverage Cartons"></section>
+          <section id="dashboardM7View" class="dashboard-view" data-dashboard-panel="m7" hidden aria-label="Mission 7: Waste Tires"></section>
+          <section id="dashboardM8View" class="dashboard-view" data-dashboard-panel="m8" hidden aria-label="Mission 8: PET Bottles"></section>
+          <section id="dashboardM9View" class="dashboard-view" data-dashboard-panel="m9" hidden aria-label="Mission 9: Recyclable Paper"></section>
+          <section id="dashboardM10View" class="dashboard-view" data-dashboard-panel="m10" hidden aria-label="Mission 10: Faulty Gigo Bikes"></section>
+          <section id="dashboardM11View" class="dashboard-view" data-dashboard-panel="m11" hidden aria-label="Mission 11: Functional Gigo Bikes"></section>
+          <section id="dashboardInspectionView" class="dashboard-view dashboard-inspection-view" data-dashboard-panel="inspection" hidden aria-label="Inspection">
+            <div class="dashboard-inspection-heading">
+              <div><h2>Inspection</h2></div>
+              <strong id="dashboardInspectionStatus" class="inspection-status-pill">INCOMPLETE</strong>
+            </div>
+            <section id="dashboardInspectionGroups" class="inspection-groups dashboard-inspection-groups" aria-label="Robot inspection checks"></section>
+            <section class="dashboard-inspection-footer">
+              <div class="summary-row"><span>Total Weight</span><strong id="dashboardInspectionTotalWeight">Not measured</strong></div>
+              <p id="dashboardInspectionSaveState" class="workflow-status" role="status" aria-live="polite"></p>
+            </section>
+          </section>
+          <section id="dashboardViolation50View" class="dashboard-view" data-dashboard-panel="violation50" hidden aria-label="Violations 50P"></section>
+          <section id="dashboardViolation5View" class="dashboard-view dashboard-penalties-view" data-dashboard-panel="violation5" hidden aria-label="Penalties">
+            <section class="penalty-panel" aria-labelledby="penaltyHeading">
+              <div class="penalty-head">
+                <div>
+                  <h2 id="penaltyHeading">Penalties</h2>
+                  <p class="muted">Competition-level deductions</p>
+                </div>
+                <strong id="penaltySummaryTotal">0 pts</strong>
+              </div>
+
+              <div class="penalty-control penalty-item penalty-item-counter">
+                <span>Automated Platform Extension Violation</span>
+                <small>-50 / occurrence</small>
+                <div class="penalty-actions penalty-count-actions">
+                  <button type="button" data-penalty-counter="platformExtensionCount" data-delta="-1">-</button>
+                  <strong id="platformExtensionCount">0</strong>
+                  <button type="button" data-penalty-counter="platformExtensionCount" data-delta="1">+</button>
+                </div>
+                <b id="platformExtensionPenalty">0 pts</b>
+              </div>
+              <div class="penalty-control penalty-item penalty-item-counter">
+                <span>Unauthorized Robot Handling</span>
+                <small>1st warning, then -5</small>
+                <div class="penalty-actions penalty-count-actions">
+                  <button type="button" data-penalty-counter="unauthorizedRobotHandlingViolations" data-delta="-1">-</button>
+                  <strong id="unauthorizedRobotHandlingViolations">0</strong>
+                  <button type="button" data-penalty-counter="unauthorizedRobotHandlingViolations" data-delta="1">+</button>
+                </div>
+                <b id="unauthorizedRobotHandlingPenalty">0 pts</b>
+              </div>
+              <div class="penalty-control penalty-item penalty-item-counter">
+                <span>Field Damage</span>
+                <small>-5 / location</small>
+                <div class="penalty-actions penalty-count-actions">
+                  <button type="button" data-penalty-counter="fieldDamageCount" data-delta="-1">-</button>
+                  <strong id="fieldDamageCount">0</strong>
+                  <button type="button" data-penalty-counter="fieldDamageCount" data-delta="1">+</button>
+                </div>
+                <b id="fieldDamagePenalty">0 pts</b>
+              </div>
+              <div class="penalty-toggle penalty-item penalty-item-toggle">
+                <span>Access Restriction</span>
+                <div class="penalty-actions penalty-toggle-actions">
+                  <button type="button" data-penalty-toggle="accessRestriction" data-value="false">No Violation</button>
+                  <button type="button" data-penalty-toggle="accessRestriction" data-value="true">Violation -5</button>
+                </div>
+                <b id="accessRestrictionPenalty">0 pts</b>
+              </div>
+              <div class="penalty-toggle penalty-item penalty-item-toggle">
+                <span>Interference</span>
+                <div class="penalty-actions penalty-toggle-actions">
+                  <button type="button" data-penalty-toggle="interference" data-value="false">No Violation</button>
+                  <button type="button" data-penalty-toggle="interference" data-value="true">Violation -5</button>
+                </div>
+                <b id="interferencePenalty">0 pts</b>
+              </div>
+              <div class="penalty-toggle penalty-item penalty-item-toggle">
+                <span>Property Violation</span>
+                <div class="penalty-actions penalty-toggle-actions">
+                  <button type="button" data-penalty-toggle="propertyViolation" data-value="false">No Violation</button>
+                  <button type="button" data-penalty-toggle="propertyViolation" data-value="true">Violation -5</button>
+                </div>
+                <b id="propertyViolationPenalty">0 pts</b>
+              </div>
+            </section>
+          </section>
+          <section id="dashboardSummaryView" class="dashboard-view" data-dashboard-panel="summary" hidden aria-label="Submit and summary review">
+            <div class="dashboard-summary-heading">
+              <h2>Score Summary</h2>
+              <div class="summary-total"><span>Final Score</span><strong id="summaryScoreTotal">0 pts</strong></div>
+            </div>
+          </section>
+          <footer id="dashboardMissionPopupFooter" class="dashboard-mission-popup-footer" hidden>
+            <button id="dashboardMissionBack" type="button" class="secondary">Back to Main Scoring</button>
+          </footer>
+        </div>
+      </main>
+
+      <button id="summaryDrawerTab" class="side-drawer-tab summary-drawer-tab" type="button" aria-label="Open Summary">
+        <span>Summary</span><b>‹</b>
+      </button>
+      <aside id="summaryDrawer" class="score-overlay summary-drawer" hidden>
+        <section class="normal-summary-panel">
+          <main id="summaryScoreBody" class="score-confirm-body"></main>
+          <section id="summarySignaturePreview" class="summary-signature-preview" hidden>
+            <span id="summarySignaturePreviewTitle">Student/team acknowledgement signature</span>
+            <img id="summarySignaturePreviewImage" alt="Student signature" />
+          </section>
+          <footer id="summaryViewActions" class="summary-submit-actions" hidden>
+            <button id="summaryViewPenaltyBtn" type="button" class="secondary penalty-link-btn">View Penalties</button>
+            <button id="summaryViewCloseBtn" type="button">Close</button>
+          </footer>
+          <section id="summarySubmitPanel" class="summary-submit-panel" hidden>
+            <div class="summary-time-editor dashboard-summary-time-editor">
+              <div class="summary-time-title">Completion Time</div>
+              <div class="summary-time-format">Format: <strong>00:00:00</strong> (MM:SS:HH; HH = hundredths)</div>
+              <div class="summary-time-fields">
+                <label>MM<input id="summaryTimeMinutes" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="0" /></label>
+                <label>SS<input id="summaryTimeSeconds" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="0" /></label>
+                <label>HH<input id="summaryTimeMillis" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="0" /></label>
+              </div>
+            </div>
+            <section id="summarySignatureBox" class="score-signature">
+              <div class="signature-canvas-wrap">
+                <canvas id="summarySignatureCanvas" width="720" height="180" aria-label="Signature area. Click to sign."></canvas>
+                <span id="summarySignaturePrompt" class="signature-prompt" aria-hidden="true">Click for Sign</span>
+              </div>
+              <p>The signature acknowledges the displayed score; it does not indicate agreement with its correctness.</p>
+            </section>
+          </section>
+        </section>
+      </aside>
+
+    </section>
+
+    <section id="officialResultPage" class="page official-result-page" hidden aria-label="Official read-only result">
+      <header class="official-result-header">
+        <div><h1>Official Result</h1><p id="officialResultIdentity"></p></div>
+        <button id="officialResultClose" type="button">Close</button>
+      </header>
+      <section class="official-result-card" aria-live="polite">
+        <p id="officialResultType"></p>
+        <strong id="officialResultTotal" class="official-result-total"></strong>
+        <div id="officialResultContent"></div>
+      </section>
+    </section>
+
+    <section id="inspectionPage" class="page inspection-page" hidden>
+      <header class="score-header inspection-header">
+        <button id="inspectionBackBtn" type="button" class="secondary home-icon-btn" aria-label="Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V21h5v-6h4v6h5V9.5" />
+          </svg>
+        </button>
+        <div class="team-grid">
+          <div class="info-cell dashboard-order-cell"><div id="inspectionOrder" class="info-value" aria-label="Team order">-</div></div>
+          <div class="info-cell dashboard-field-cell">
+            <div class="info-label">Field</div>
+            <div id="inspectionField" class="info-value">-</div>
+          </div>
+          <div class="info-cell dashboard-table-cell">
+            <div class="info-label">Table Number</div>
+            <div id="inspectionSeatNumber" class="info-value">-</div>
+          </div>
+          <div class="info-cell dashboard-team-number-cell">
+            <div class="info-label">Team Number</div>
+            <div id="inspectionTeamNumber" class="info-value">-</div>
+          </div>
+          <div class="info-cell team-name-cell">
+            <div class="info-label">Team Name</div>
+            <div id="inspectionTeamName" class="info-value team-name">-</div>
+          </div>
+        </div>
+      </header>
+      <main class="inspection-layout">
+        <section id="inspectionGroups" class="inspection-groups"></section>
+        <section class="inspection-footer-panel">
+          <div class="summary-row"><span>Total Weight</span><strong id="inspectionTotalWeight">0 g</strong></div>
+          <p id="inspectionSaveState" class="workflow-status"></p>
+        </section>
+        <div class="inspection-actions">
+          <button id="cancelInspectionBtn" type="button" class="danger-action">Cancel</button>
+          <button id="confirmInspectionBtn" type="button">Confirm Inspection</button>
+        </div>
+      </main>
+    </section>
+
+    <div id="modalBackdrop" class="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header>
+          <div>
+            <p id="modalStatus" class="kicker">Unscored</p>
+            <h2 id="modalTitle">Mission</h2>
+          </div>
+          <div class="modal-score-tools">
+            <strong id="modalLiveScore">0 / 0 pts</strong>
+            <button id="missionInfoBtn" class="info-button" type="button" aria-label="Mission information" hidden>i</button>
+          </div>
+        </header>
+        <main id="modalBody"></main>
+        <footer>
+      <button id="cancelMissionBtn" type="button" class="secondary">Back to Main Scoring</button>
+        </footer>
+      </section>
+    </div>
+
+    <div id="infoBackdrop" class="info-backdrop" hidden>
+      <section class="info-panel" role="dialog" aria-modal="true" aria-label="Mission information image">
+        <button id="closeInfoBtn" class="info-close" type="button" aria-label="Close information">Close</button>
+        <img id="infoImage" alt="Mission information" />
+      </section>
+    </div>
+
+    <div id="ruleInfoBackdrop" class="rule-info-backdrop" hidden>
+      <section class="rule-info-panel" role="dialog" aria-modal="true" aria-label="R4M rule information">
+        <button id="closeRuleInfoBtn" class="info-close" type="button" aria-label="Close R4M information">Close</button>
+        <div id="ruleInfoPages" class="rule-info-pages" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div id="zeroScoreEditBackdrop" class="modal-backdrop" hidden>
+      <section class="zero-score-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="zeroScoreEditTitle" aria-describedby="zeroScoreEditMessage">
+        <h2 id="zeroScoreEditTitle">Edit ZERO SCORE Result</h2>
+        <p id="zeroScoreEditMessage">This team was assigned ZERO SCORE through the red X action.<br><br>The official 0-point result will remain unchanged until a new signed correction is successfully submitted.<br>A new student signature is required.</p>
+        <form id="zeroScoreEditForm">
+          <div class="zero-score-edit-actions">
+            <button id="zeroScoreEditCancel" type="button" class="secondary">Cancel</button>
+            <button id="zeroScoreEditContinue" type="submit">Continue Editing</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script type="module" src="/gm-judge-practice/vendor/accepted/r4m-advanced/judge/app.js?v=r4m-fixed-authority-2026-11-17&practice=1.0.2"></script>
+  </body>
+</html>

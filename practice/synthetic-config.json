@@ -1,0 +1,2116 @@
+{
+  "synthetic": true,
+  "competition": {
+    "id": "practice-competition",
+    "eventId": "practice-event",
+    "moduleId": "r4m-advanced",
+    "name": "R4M Advanced",
+    "ruleVersion": "R4M_ADVANCED_2027_V1",
+    "settings": {
+      "enabledMissions": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9",
+        "M10",
+        "M11"
+      ],
+      "inspectionEnabled": false,
+      "inspectionRevision": 1,
+      "judgeXEnabled": false,
+      "judgeXRevision": 1
+    }
+  },
+  "categories": [
+    {
+      "id": "practice-category-0",
+      "competitionId": "practice-competition",
+      "code": "Elementary",
+      "displayName": "Elementary",
+      "sortOrder": 0,
+      "active": true
+    },
+    {
+      "id": "practice-category-1",
+      "competitionId": "practice-competition",
+      "code": "Junior High School",
+      "displayName": "Junior High School",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": "practice-category-2",
+      "competitionId": "practice-competition",
+      "code": "Senior High School",
+      "displayName": "Senior High School",
+      "sortOrder": 2,
+      "active": true
+    }
+  ],
+  "teams": [
+    {
+      "id": "practice-team-A-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Silver Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA101",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 1
+      }
+    },
+    {
+      "id": "practice-team-B-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Crimson Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA102",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 12
+      }
+    },
+    {
+      "id": "practice-team-C-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Golden Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA103",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 23
+      }
+    },
+    {
+      "id": "practice-team-D-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Cobalt Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA104",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 34
+      }
+    },
+    {
+      "id": "practice-team-E-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Copper Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA105",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 45
+      }
+    },
+    {
+      "id": "practice-team-F-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Amber Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA106",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 56
+      }
+    },
+    {
+      "id": "practice-team-G-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Violet Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA107",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 67
+      }
+    },
+    {
+      "id": "practice-team-H-01",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Ivory Gearworks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA108",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 77
+      }
+    },
+    {
+      "id": "practice-team-A-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Silver Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA109",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 2
+      }
+    },
+    {
+      "id": "practice-team-B-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Crimson Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA110",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 13
+      }
+    },
+    {
+      "id": "practice-team-C-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Golden Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA111",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 24
+      }
+    },
+    {
+      "id": "practice-team-D-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-0",
+      "category": "Elementary",
+      "teamNumber": "",
+      "name": "Cobalt Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA112",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 35
+      }
+    },
+    {
+      "id": "practice-team-E-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Copper Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA201",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 46
+      }
+    },
+    {
+      "id": "practice-team-F-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Amber Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA202",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 57
+      }
+    },
+    {
+      "id": "practice-team-G-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Violet Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA203",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 68
+      }
+    },
+    {
+      "id": "practice-team-H-02",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Ivory Circuit Crew",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA204",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 78
+      }
+    },
+    {
+      "id": "practice-team-A-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Silver Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA205",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 3
+      }
+    },
+    {
+      "id": "practice-team-B-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Crimson Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA206",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 14
+      }
+    },
+    {
+      "id": "practice-team-C-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Golden Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA207",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 25
+      }
+    },
+    {
+      "id": "practice-team-D-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Cobalt Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA208",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 36
+      }
+    },
+    {
+      "id": "practice-team-E-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Copper Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA209",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 47
+      }
+    },
+    {
+      "id": "practice-team-F-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Amber Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA210",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 58
+      }
+    },
+    {
+      "id": "practice-team-G-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Violet Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA211",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 69
+      }
+    },
+    {
+      "id": "practice-team-H-03",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Ivory Mech Falcons",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA212",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 79
+      }
+    },
+    {
+      "id": "practice-team-A-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Silver Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA213",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 4
+      }
+    },
+    {
+      "id": "practice-team-B-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Crimson Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA214",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 15
+      }
+    },
+    {
+      "id": "practice-team-C-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Golden Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA215",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 26
+      }
+    },
+    {
+      "id": "practice-team-D-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Cobalt Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA216",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 37
+      }
+    },
+    {
+      "id": "practice-team-E-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Copper Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA217",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 48
+      }
+    },
+    {
+      "id": "practice-team-F-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Amber Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA218",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 59
+      }
+    },
+    {
+      "id": "practice-team-G-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Violet Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA219",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 70
+      }
+    },
+    {
+      "id": "practice-team-H-04",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Ivory Logic Lions",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA220",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 80
+      }
+    },
+    {
+      "id": "practice-team-A-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Silver Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA221",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 5
+      }
+    },
+    {
+      "id": "practice-team-B-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Crimson Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA222",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 16
+      }
+    },
+    {
+      "id": "practice-team-C-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Golden Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA223",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 27
+      }
+    },
+    {
+      "id": "practice-team-D-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Cobalt Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA224",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 38
+      }
+    },
+    {
+      "id": "practice-team-E-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Copper Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA225",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 49
+      }
+    },
+    {
+      "id": "practice-team-F-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Amber Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA226",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 60
+      }
+    },
+    {
+      "id": "practice-team-G-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Violet Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA227",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 71
+      }
+    },
+    {
+      "id": "practice-team-H-05",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Ivory Torque Titans",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA228",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 81
+      }
+    },
+    {
+      "id": "practice-team-A-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Silver Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA229",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 6
+      }
+    },
+    {
+      "id": "practice-team-B-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Crimson Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA230",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 17
+      }
+    },
+    {
+      "id": "practice-team-C-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Golden Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA231",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 28
+      }
+    },
+    {
+      "id": "practice-team-D-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Cobalt Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA232",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 39
+      }
+    },
+    {
+      "id": "practice-team-E-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Copper Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA233",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 50
+      }
+    },
+    {
+      "id": "practice-team-F-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Amber Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA234",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 61
+      }
+    },
+    {
+      "id": "practice-team-G-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-1",
+      "category": "Junior High School",
+      "teamNumber": "",
+      "name": "Violet Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA235",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 72
+      }
+    },
+    {
+      "id": "practice-team-H-06",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Ivory Robot Rangers",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA301",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 82
+      }
+    },
+    {
+      "id": "practice-team-A-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Silver Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA302",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 7
+      }
+    },
+    {
+      "id": "practice-team-B-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Crimson Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA303",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 18
+      }
+    },
+    {
+      "id": "practice-team-C-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Golden Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA304",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 29
+      }
+    },
+    {
+      "id": "practice-team-D-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Cobalt Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA305",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 40
+      }
+    },
+    {
+      "id": "practice-team-E-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Copper Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA306",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 51
+      }
+    },
+    {
+      "id": "practice-team-F-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Amber Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA307",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 62
+      }
+    },
+    {
+      "id": "practice-team-G-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Violet Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA308",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 73
+      }
+    },
+    {
+      "id": "practice-team-H-07",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Ivory Motion Mavericks",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA309",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 83
+      }
+    },
+    {
+      "id": "practice-team-A-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Silver Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA310",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 8
+      }
+    },
+    {
+      "id": "practice-team-B-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Crimson Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA311",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 19
+      }
+    },
+    {
+      "id": "practice-team-C-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Golden Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA312",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 30
+      }
+    },
+    {
+      "id": "practice-team-D-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Cobalt Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA313",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 41
+      }
+    },
+    {
+      "id": "practice-team-E-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Copper Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA314",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 52
+      }
+    },
+    {
+      "id": "practice-team-F-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Amber Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA315",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 63
+      }
+    },
+    {
+      "id": "practice-team-G-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Violet Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA316",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 74
+      }
+    },
+    {
+      "id": "practice-team-H-08",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Ivory Code Comets",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA317",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 84
+      }
+    },
+    {
+      "id": "practice-team-A-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Silver Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA318",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 9
+      }
+    },
+    {
+      "id": "practice-team-B-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Crimson Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA319",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 20
+      }
+    },
+    {
+      "id": "practice-team-C-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Golden Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA320",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 31
+      }
+    },
+    {
+      "id": "practice-team-D-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Cobalt Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA321",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 42
+      }
+    },
+    {
+      "id": "practice-team-E-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Copper Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA322",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 53
+      }
+    },
+    {
+      "id": "practice-team-F-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Amber Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA323",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 64
+      }
+    },
+    {
+      "id": "practice-team-G-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Violet Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA324",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 75
+      }
+    },
+    {
+      "id": "practice-team-H-09",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Ivory Drive Dynamos",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA325",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 85
+      }
+    },
+    {
+      "id": "practice-team-A-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Silver Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA326",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 10
+      }
+    },
+    {
+      "id": "practice-team-B-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Crimson Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA327",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 21
+      }
+    },
+    {
+      "id": "practice-team-C-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Golden Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA328",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 32
+      }
+    },
+    {
+      "id": "practice-team-D-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Cobalt Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA329",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 43
+      }
+    },
+    {
+      "id": "practice-team-E-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Copper Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA330",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 54
+      }
+    },
+    {
+      "id": "practice-team-F-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Amber Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA331",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 65
+      }
+    },
+    {
+      "id": "practice-team-G-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Violet Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA332",
+        "competitionField": "G",
+        "schoolName": "Practice Robotics Academy G",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 76
+      }
+    },
+    {
+      "id": "practice-team-H-10",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Ivory Bolt Builders",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA333",
+        "competitionField": "H",
+        "schoolName": "Practice Robotics Academy H",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 86
+      }
+    },
+    {
+      "id": "practice-team-A-11",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Silver Pixel Pilots",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA334",
+        "competitionField": "A",
+        "schoolName": "Practice Robotics Academy A",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 11
+      }
+    },
+    {
+      "id": "practice-team-B-11",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Crimson Pixel Pilots",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA335",
+        "competitionField": "B",
+        "schoolName": "Practice Robotics Academy B",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 22
+      }
+    },
+    {
+      "id": "practice-team-C-11",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Golden Pixel Pilots",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA336",
+        "competitionField": "C",
+        "schoolName": "Practice Robotics Academy C",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 33
+      }
+    },
+    {
+      "id": "practice-team-D-11",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Cobalt Pixel Pilots",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA337",
+        "competitionField": "D",
+        "schoolName": "Practice Robotics Academy D",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 44
+      }
+    },
+    {
+      "id": "practice-team-E-11",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Copper Pixel Pilots",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA338",
+        "competitionField": "E",
+        "schoolName": "Practice Robotics Academy E",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 55
+      }
+    },
+    {
+      "id": "practice-team-F-11",
+      "eventId": "practice-event",
+      "competitionId": "practice-competition",
+      "categoryId": "practice-category-2",
+      "category": "Senior High School",
+      "teamNumber": "",
+      "name": "Amber Pixel Pilots",
+      "country": "THAILAND",
+      "active": true,
+      "status": "NOT_STARTED",
+      "metadata": {
+        "tableNumber": "RA339",
+        "competitionField": "F",
+        "schoolName": "Practice Robotics Academy F",
+        "r4mRegistration": {
+          "version": 1,
+          "generatedTeamNumber": true
+        },
+        "importOrder": 66
+      }
+    }
+  ],
+  "judges": [
+    {
+      "judgeId": "r4ma01",
+      "id": "practice-judge-A",
+      "displayName": "Practice Judge A",
+      "teamIds": [
+        "practice-team-A-01",
+        "practice-team-A-02",
+        "practice-team-A-03",
+        "practice-team-A-04",
+        "practice-team-A-05",
+        "practice-team-A-06",
+        "practice-team-A-07",
+        "practice-team-A-08",
+        "practice-team-A-09",
+        "practice-team-A-10",
+        "practice-team-A-11"
+      ],
+      "area": "A"
+    },
+    {
+      "judgeId": "r4ma02",
+      "id": "practice-judge-B",
+      "displayName": "Practice Judge B",
+      "teamIds": [
+        "practice-team-B-01",
+        "practice-team-B-02",
+        "practice-team-B-03",
+        "practice-team-B-04",
+        "practice-team-B-05",
+        "practice-team-B-06",
+        "practice-team-B-07",
+        "practice-team-B-08",
+        "practice-team-B-09",
+        "practice-team-B-10",
+        "practice-team-B-11"
+      ],
+      "area": "B"
+    },
+    {
+      "judgeId": "r4ma03",
+      "id": "practice-judge-C",
+      "displayName": "Practice Judge C",
+      "teamIds": [
+        "practice-team-C-01",
+        "practice-team-C-02",
+        "practice-team-C-03",
+        "practice-team-C-04",
+        "practice-team-C-05",
+        "practice-team-C-06",
+        "practice-team-C-07",
+        "practice-team-C-08",
+        "practice-team-C-09",
+        "practice-team-C-10",
+        "practice-team-C-11"
+      ],
+      "area": "C"
+    },
+    {
+      "judgeId": "r4ma04",
+      "id": "practice-judge-D",
+      "displayName": "Practice Judge D",
+      "teamIds": [
+        "practice-team-D-01",
+        "practice-team-D-02",
+        "practice-team-D-03",
+        "practice-team-D-04",
+        "practice-team-D-05",
+        "practice-team-D-06",
+        "practice-team-D-07",
+        "practice-team-D-08",
+        "practice-team-D-09",
+        "practice-team-D-10",
+        "practice-team-D-11"
+      ],
+      "area": "D"
+    },
+    {
+      "judgeId": "r4ma05",
+      "id": "practice-judge-E",
+      "displayName": "Practice Judge E",
+      "teamIds": [
+        "practice-team-E-01",
+        "practice-team-E-02",
+        "practice-team-E-03",
+        "practice-team-E-04",
+        "practice-team-E-05",
+        "practice-team-E-06",
+        "practice-team-E-07",
+        "practice-team-E-08",
+        "practice-team-E-09",
+        "practice-team-E-10",
+        "practice-team-E-11"
+      ],
+      "area": "E"
+    },
+    {
+      "judgeId": "r4ma06",
+      "id": "practice-judge-F",
+      "displayName": "Practice Judge F",
+      "teamIds": [
+        "practice-team-F-01",
+        "practice-team-F-02",
+        "practice-team-F-03",
+        "practice-team-F-04",
+        "practice-team-F-05",
+        "practice-team-F-06",
+        "practice-team-F-07",
+        "practice-team-F-08",
+        "practice-team-F-09",
+        "practice-team-F-10",
+        "practice-team-F-11"
+      ],
+      "area": "F"
+    },
+    {
+      "judgeId": "r4ma07",
+      "id": "practice-judge-G",
+      "displayName": "Practice Judge G",
+      "teamIds": [
+        "practice-team-G-01",
+        "practice-team-G-02",
+        "practice-team-G-03",
+        "practice-team-G-04",
+        "practice-team-G-05",
+        "practice-team-G-06",
+        "practice-team-G-07",
+        "practice-team-G-08",
+        "practice-team-G-09",
+        "practice-team-G-10"
+      ],
+      "area": "G"
+    },
+    {
+      "judgeId": "r4ma08",
+      "id": "practice-judge-H",
+      "displayName": "Practice Judge H",
+      "teamIds": [
+        "practice-team-H-01",
+        "practice-team-H-02",
+        "practice-team-H-03",
+        "practice-team-H-04",
+        "practice-team-H-05",
+        "practice-team-H-06",
+        "practice-team-H-07",
+        "practice-team-H-08",
+        "practice-team-H-09",
+        "practice-team-H-10"
+      ],
+      "area": "H"
+    }
+  ],
+  "lottery": {
+    "mode": "FIXED",
+    "revision": 1,
+    "order": [
+      "RED",
+      "GREEN",
+      "BLUE",
+      "RED",
+      "GREEN",
+      "BLUE",
+      "RED",
+      "GREEN",
+      "BLUE"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#5FEBEF" />
+    <meta http-equiv="cache-control" content="no-store" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <title>Jr.Science Judge</title>
+    <link rel="stylesheet" href="/gm-judge-practice/science/jr-science/judge-v2/style.css?v=jr-science-judge-v2-6" />
+  </head>
+  <body class="judge-v2-body">
+    <div id="loadingScreen" class="app-message">Loading Jr.Science...</div>
+    <div id="app" class="app-shell judge-v2" hidden>
+      <div class="top-stack">
+        <header class="app-header">
+          <button id="backToTeamsBtn" class="header-back" type="button" hidden><img class="home-icon" src="/gm-judge-practice/science/jr-science/assets/Home.png?v=home-asset-v1" alt="" /><span class="sr-only">Home</span></button>
+          <div class="brand">
+            <img src="/gm-judge-practice/science/jr-science/assets/logo_jr_Science.png?v=jr-science-logo-v1" alt="Jr.Science" />
+            <div>
+              <p id="headerCompetitionName">Jr.Science</p>
+              <h1 id="headerMissionTitle">Competition 1</h1>
+              <small id="headerMissionName">Logistics Supply | Field A</small>
+            </div>
+          </div>
+          <div class="session">
+            <span id="judgeName">Judge</span>
+            <button id="logoutBtn" type="button">Logout</button>
+          </div>
+        </header>
+        <p id="sessionStatus" class="session-status" role="alert" hidden></p>
+        <section id="progressBlock" class="progress-block top-progress">
+          <div>
+            <span id="completedText">Completed 0 / 0</span>
+            <strong id="teamCountText">0 teams</strong>
+          </div>
+          <div class="progress-track"><span id="completedBar"></span></div>
+        </section>
+      </div>
+
+      <main id="selectionScreen" class="screen selection-screen" hidden>
+        <div class="competition-options">
+          <button id="chooseCompetition1Btn" class="competition-option" data-challenge="1" type="button" aria-labelledby="competition1Label">
+            <img class="mission-visual mission-visual-c1" src="/gm-judge-practice/science/jr-science/assets/comp1/competitionOne.jpg" alt="Competition 1 vehicle model" />
+            <span id="competition1CompleteBadge" class="mission-complete-badge" hidden aria-hidden="true">✓</span>
+            <span class="competition-number" aria-hidden="true">1</span>
+            <span class="competition-option-copy">
+              <strong id="competition1Label">Competition 1</strong>
+              <span>Logistics Supply</span>
+              <small id="competition1Progress">Completed 0 / 0</small>
+            </span>
+          </button>
+          <button id="chooseCompetition2Btn" class="competition-option" data-challenge="2" type="button" disabled aria-labelledby="competition2Label" aria-describedby="competition2Locked">
+            <img class="mission-visual mission-visual-c2" src="/gm-judge-practice/science/jr-science/assets/comp2/competitionTwo.jpg" alt="Competition 2 field" />
+            <span id="competition2CompleteBadge" class="mission-complete-badge" hidden aria-hidden="true">✓</span>
+            <span class="competition-number" aria-hidden="true">2</span>
+            <span class="competition-option-copy">
+              <strong id="competition2Label">Competition 2</strong>
+              <span>Invasive Species</span>
+              <small id="competition2Progress">Completed 0 / 0</small>
+              <small id="competition2Locked">Locked</small>
+            </span>
+          </button>
+        </div>
+      </main>
+
+      <main id="teamScreen" class="screen team-screen" hidden>
+        <div class="team-navigation">
+          <button id="teamHomeBtn" class="secondary" type="button">Home</button>
+          <h2>Team List</h2>
+          <button id="teamSearchBtn" class="secondary team-search-toggle" type="button" aria-expanded="false">Search</button>
+        </div>
+        <div id="roundConfirmation" class="round-confirmation" hidden>
+          <strong id="roundCompletionText">Competition 1 completed</strong>
+          <button id="confirmRoundBtn" type="button">Submit</button>
+        </div>
+
+        <label id="teamSearchBox" class="search-box" hidden>
+          <span>Search</span>
+          <input id="teamSearch" type="search" autocomplete="off" placeholder="Search" />
+        </label>
+
+        <div id="teamList" class="team-list"></div>
+        <p id="teamStatus" class="status-line"></p>
+      </main>
+
+      <main id="flowScreen" class="screen flow-screen" hidden></main>
+    </div>
+
+    <section id="errorScreen" class="app-message error-message" hidden>
+      <h1>Jr.Science</h1>
+      <p id="errorText">Unable to open judge page.</p>
+      <button id="errorLogoutBtn" type="button">Back to Login</button>
+    </section>
+
+    <script type="module" src="/gm-judge-practice/science/jr-science/judge-v2/app.js?v=jr-science-judge-v2-5"></script>
+  </body>
+</html>

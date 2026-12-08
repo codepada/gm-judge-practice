@@ -1,0 +1,8 @@
+/* Isolated preview entry point only. Production index.html keeps style.css. */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./layout.css");
+@import url("./components.css");
+@import url("./screens.css");
+@import url("./competition-1.css");
+@import url("./competition-2.css");

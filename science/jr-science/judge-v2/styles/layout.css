@@ -1,0 +1,28 @@
+body.judge-v2-body > #app:not([hidden]) { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; }
+.judge-v2 .top-stack { min-width: 0; z-index: 2; }
+.judge-v2 .screen:not([hidden]) { min-height: 0; padding: 14px var(--jr-gutter) var(--jr-gutter); }
+.judge-v2 .team-screen:not([hidden]), .judge-v2 .flow-screen:not([hidden]) { display: grid; min-height: 0; }
+.judge-v2 .team-screen:not([hidden]) { grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 10px; }
+.judge-v2[data-challenge="1"] .team-screen:not([hidden]) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.judge-v2 .flow-screen:not([hidden]) { overflow: hidden; }
+.judge-v2 .app-header { min-width: 0; }
+.judge-v2 .team-list { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.judge-v2-body:has(.judge-v2.team-list-mode), html:has(.judge-v2.team-list-mode) { background: #fff; }
+.judge-v2.team-list-mode, .judge-v2.team-list-mode .top-stack, .judge-v2.team-list-mode .team-screen { background: #fff; }
+.judge-v2 .flow-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.judge-v2 .flow-actions > * { flex: 1 1 160px; }
+@media (max-width: 560px), (orientation: landscape) and (max-height: 500px) {
+  .judge-v2 .screen:not([hidden]) { padding: 8px 10px; }
+  .judge-v2 .flow-screen:not([hidden]) { min-width: 0; overflow: auto; overscroll-behavior: contain; }
+  .judge-v2 .flow-screen:not([hidden]):has(.summary-flow-layout) { grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: clip; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .judge-v2 .flow-screen:not([hidden]):has(.c1-review-summary):not(:has(.summary-flow-layout)),
+  .judge-v2 .flow-screen:not([hidden]):has(.c2-review-content):not(:has(.summary-flow-layout)) { grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; }
+  .judge-v2 .compact-flow-layout,
+  .judge-v2 .inspection-layout { width: 100%; min-width: 0; overflow-x: hidden; overflow-y: auto; }
+  .judge-v2 .summary-flow-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "content" "navigation"; height: 100%; min-height: 0; overflow: clip; }
+  .judge-v2 .summary-flow-layout > .compact-flow-content { grid-area: content; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .judge-v2 .summary-flow-layout > .flow-actions { grid-area: navigation; }
+  .judge-v2 .summary-flow-layout #flowStatus:empty { display: none; }
+  .judge-v2 .flow-actions { gap: 8px; }
+  .judge-v2 .flow-actions > * { flex: 1 1 120px; min-width: 0; }
+}
