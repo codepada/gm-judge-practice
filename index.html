@@ -3,14 +3,27 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>GM Judge Practice</title><link rel="stylesheet" href="./portal.css">
+<title>GM Judge Practice</title><link rel="stylesheet" href="./portal.css?v=judge-entry-2">
 </head>
 <body>
 <header><strong>GM Judge Practice</strong> <span>International practice · Not official</span><button type="button" id="menu" hidden>Competitions</button><button type="button" id="signOut" hidden>Sign out</button></header>
 <main id="portal">
-  <section id="login"><h1>Judge ID</h1><p>Use js01–js08 for Jr. Science or r4ma01–r4ma08 for R4M Advanced. Do not enter a competition password.</p>
-    <form><label>Judge ID <input id="judgeId" autocomplete="off" required></label><label>Practice code <input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label><button>Sign in</button></form>
-    <p id="loginError" role="alert"></p>
+  <section id="login" class="login-shell gm-login" aria-labelledby="judgeEntryTitle">
+    <div class="login-panel">
+      <div class="main-login-brand">
+        <img src="./vendor/accepted/gm-basic/assets/logo_GM.png" alt="GM Competition" width="216" height="150">
+        <h1 id="judgeEntryTitle">JUDGE ID</h1>
+      </div>
+      <form class="stack">
+        <label for="judgeId">ID</label>
+        <input id="judgeId" placeholder="ID" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <label for="pin">PASSWORD</label>
+        <input id="pin" placeholder="PASSWORD" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="practiceNotice">
+        <button type="submit" id="loginSubmit">SIGN IN</button>
+        <p id="loginError" role="alert"></p>
+      </form>
+    </div>
+    <p id="practiceNotice">International practice · Not official. Use practice credentials only.</p>
   </section>
   <section id="choose" hidden><h1>Choose a competition</h1><p id="who"></p>
     <button type="button" data-open="science">Jr. Science</button>
