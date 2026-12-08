@@ -163,3 +163,10 @@ main:has(#login:not([hidden])) {max-width:none;padding:0;margin:0}
     font-size: 2rem;
   }
 }
+
+.gm-login .practice-examples {margin-top:4px;color:#3e4b48;font-size:.875rem;line-height:1.4}
+.practice-examples p {margin:0}
+.practice-examples p:first-child {display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1rem}
+.practice-examples p+p {margin-top:.3rem}
+.practice-examples span {white-space:nowrap}
+.practice-examples code {color:#126637;font-size:.95em;font-weight:700}

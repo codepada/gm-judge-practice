@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>GM Judge Practice</title><link rel="stylesheet" href="./portal.css?v=judge-entry-2">
+<title>GM Judge Practice</title><link rel="stylesheet" href="./portal.css?v=judge-entry-3">
 </head>
 <body>
 <header><strong>GM Judge Practice</strong> <span>International practice · Not official</span><button type="button" id="menu" hidden>Competitions</button><button type="button" id="signOut" hidden>Sign out</button></header>
@@ -18,9 +18,13 @@
         <label for="judgeId">ID</label>
         <input id="judgeId" placeholder="ID" autocomplete="off" autocapitalize="none" spellcheck="false" required>
         <label for="pin">PASSWORD</label>
-        <input id="pin" placeholder="PASSWORD" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="practiceNotice">
+        <input id="pin" placeholder="PASSWORD" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="practicePassword practiceNotice">
         <button type="submit" id="loginSubmit">SIGN IN</button>
         <p id="loginError" role="alert"></p>
+        <div id="practiceExamples" class="practice-examples" aria-label="Practice accounts">
+          <p><span><code>js01</code> → Jr. Science</span><span><code>r4ma01</code> → R4M Advanced</span></p>
+          <p id="practicePassword">Practice password for both: <code>1234</code></p>
+        </div>
       </form>
     </div>
     <p id="practiceNotice">International practice · Not official. Use practice credentials only.</p>
