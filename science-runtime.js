@@ -6,10 +6,14 @@ export class ScienceRuntime {
     this.user=user; this.storage=new MemoryStorage();
     const field=String.fromCharCode(65+index), id='practice-science';
     this.competition={id,eventId:'practice-event',moduleId:'jr-science',ruleVersion,active:true,status:'ACTIVE',name:'Jr. Science',settings:{activeMission:'C1'}};
-    const teamId='science-'+field+'-01';
-    const names=['Curiosity Crew','Discovery Sparks','Bright Horizons','Orbit Explorers','Newton Navigators','Lab Trailblazers','Science Voyagers','Photon Pioneers'];
-    this.teams=[{id:teamId,eventId:'practice-event',competitionId:id,active:true,teamNumber:'JS-'+field+'01',name:names[index],country:'THAILAND',metadata:{competitionField:field,tableNumber:'JS'+field+'01',importOrder:1}}];
-    this.assignment={id:'science-assignment-'+user.id,userId:user.id,competitionId:id,eventId:'practice-event',teamIds:[teamId],active:true,scoringGroup:null};
+    const fieldTeams=['Curiosity Crew','Discovery Sparks','Bright Horizons','Orbit Explorers','Newton Navigators','Lab Trailblazers','Science Voyagers','Photon Pioneers'];
+    const practiceA=['Curiosity Crew','Quantum Quest','Nova Makers','Gravity Guild','Photon Forge','Circuit Explorers','Momentum Lab','Vector Voyagers','Solar Sprockets','Cosmic Catalysts'];
+    const names=field==='A'?practiceA:[fieldTeams[index]];
+    this.teams=names.map((name,n)=>{
+      const code=field+String(n+1).padStart(2,'0');
+      return {id:'science-'+field+'-'+String(n+1).padStart(2,'0'),eventId:'practice-event',competitionId:id,active:true,teamNumber:'JS-'+code,name,country:'THAILAND',metadata:{competitionField:field,tableNumber:'JS'+code,importOrder:n+1}};
+    });
+    this.assignment={id:'science-assignment-'+user.id,userId:user.id,competitionId:id,eventId:'practice-event',teamIds:this.teams.map(t=>t.id),active:true,scoringGroup:null};
     this.session={id:'science-'+crypto.randomUUID(),userId:user.id,activeAssignmentId:this.assignment.id};
     this.drafts=new Map();this.results=new Map();this.locks=new Set();this.c1RoundConfirmed=false;
   }

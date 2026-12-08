@@ -1,5 +1,5 @@
 import {PracticeRuntime} from './practice/runtime.js';
-import {ScienceRuntime} from './science-runtime.js';
+import {ScienceRuntime} from './science-runtime.js?v=field-a-ten-teams';
 const q=s=>document.querySelector(s), root=q('#frames'), frames=new Map();
 const config=await fetch(new URL('./practice/synthetic-config.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Fixture unavailable');return r.json()});
 const pin='1234';
