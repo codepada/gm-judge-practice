@@ -40,7 +40,7 @@ function openCompetition(name){
   if(!frames.has(name)){
     const f=document.createElement('iframe');
     f.title=name==='r4m'?'R4M Advanced · 11 missions':'Jr. Science';f.sandbox='allow-scripts allow-same-origin allow-modals';f.referrerPolicy='no-referrer';
-    f.src=name==='r4m'?'./vendor/accepted/index.html?practice=international-judge-x':'./science/jr-science/judge-v2/index.html';
+    f.src=name==='r4m'?'./vendor/accepted/index.html?practice=international-judge-x2':'./science/jr-science/judge-v2/index.html';
     frames.set(name,f);root.append(f);
   }
   for(const [key,f] of frames)f.hidden=key!==name;

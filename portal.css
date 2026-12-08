@@ -170,3 +170,6 @@ main:has(#login:not([hidden])) {max-width:none;padding:0;margin:0}
 .practice-examples p+p {margin-top:.3rem}
 .practice-examples span {white-space:nowrap}
 .practice-examples code {color:#126637;font-size:.95em;font-weight:700}
+
+/* Leave navigation and Logout to the active judge screen. */
+body:has(#frames:not([hidden]):not(:empty)) > header {display:none}

@@ -3711,21 +3711,21 @@ async function viewTeamScore(team) {
 function requestZeroScoreEditConfirmation() {
   const backdrop = $('zeroScoreEditBackdrop');
   if (!backdrop.hidden) return Promise.resolve(false);
-  const form = $('zeroScoreEditForm'), cancel = $('zeroScoreEditCancel'), proceed = $('zeroScoreEditContinue');
+  const cancel = $('zeroScoreEditCancel'), proceed = $('zeroScoreEditContinue');
   const previousFocus = document.activeElement;
   backdrop.hidden = false;
   proceed.focus();
   return new Promise(resolve => {
     const finish = confirmed => {
       backdrop.hidden = true;
-      form.removeEventListener('submit', submit);
+      proceed.removeEventListener('click', onContinue);
       cancel.removeEventListener('click', onCancel);
       backdrop.removeEventListener('keydown', onKeyDown);
       previousFocus?.focus();
       resolve(confirmed);
     };
     const onCancel = () => finish(false);
-    const submit = event => { event.preventDefault(); finish(true); };
+    const onContinue = () => finish(true);
     const onKeyDown = event => {
       if (event.key === 'Escape') { event.preventDefault(); finish(false); }
       if (event.key === 'Tab') {
@@ -3733,7 +3733,7 @@ function requestZeroScoreEditConfirmation() {
         else if (!event.shiftKey && document.activeElement === proceed) { event.preventDefault(); cancel.focus(); }
       }
     };
-    form.addEventListener('submit', submit);
+    proceed.addEventListener('click', onContinue);
     cancel.addEventListener('click', onCancel);
     backdrop.addEventListener('keydown', onKeyDown);
   });
