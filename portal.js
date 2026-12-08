@@ -1,7 +1,7 @@
-import {PracticeRuntime} from './practice/runtime.js';
+import {PracticeRuntime} from './practice/runtime.js?v=international-judge-x';
 import {ScienceRuntime} from './science-runtime.js?v=field-a-ten-teams';
 const q=s=>document.querySelector(s), root=q('#frames'), frames=new Map();
-const config=await fetch(new URL('./practice/synthetic-config.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Fixture unavailable');return r.json()});
+const config=await fetch(new URL('./practice/synthetic-config.json?v=international-judge-x',import.meta.url)).then(r=>{if(!r.ok)throw Error('Fixture unavailable');return r.json()});
 const pin='1234';
 const runtime=new PracticeRuntime(config,pin);
 window.practiceRuntime=runtime;
@@ -40,7 +40,7 @@ function openCompetition(name){
   if(!frames.has(name)){
     const f=document.createElement('iframe');
     f.title=name==='r4m'?'R4M Advanced · 11 missions':'Jr. Science';f.sandbox='allow-scripts allow-same-origin allow-modals';f.referrerPolicy='no-referrer';
-    f.src=name==='r4m'?'./vendor/accepted/index.html':'./science/jr-science/judge-v2/index.html';
+    f.src=name==='r4m'?'./vendor/accepted/index.html?practice=international-judge-x':'./science/jr-science/judge-v2/index.html';
     frames.set(name,f);root.append(f);
   }
   for(const [key,f] of frames)f.hidden=key!==name;

@@ -866,7 +866,23 @@ body.team-tone-ra3 .inspection-page {
 .dashboard-header { margin-bottom: 8px; }
 .topbar.r4m-advanced-header.dashboard-header { gap: 12px; }
 .dashboard-session-box { width: auto; }
-.dashboard-team-back { min-width: 76px; min-height: 44px; }
+#scoringPage .score-header > #backBtn:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #ff4b4b;
+  box-shadow: none;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1;
+}
 .scoring-page .score-header {
   grid-template-columns: auto minmax(0, 1fr);
   margin-bottom: 8px;
@@ -2900,13 +2916,6 @@ body.team-tone-ra3 .inspection-page {
     font-size: 0;
   }
 
-  #scoringPage .score-header > #backBtn::before {
-    content: "×";
-    color: #fff;
-    font-size: 38px;
-    font-weight: 600;
-    line-height: 1;
-  }
 
   #scoringPage .score-layout {
     grid-template-columns: minmax(0, 76fr) minmax(240px, 24fr);
@@ -6456,13 +6465,6 @@ body.summary-open .mission-card {
     background: #ff4b4b;
     box-shadow: none;
     font-size: 0;
-  }
-  #scoringPage .score-header > #backBtn::before {
-    content: "×";
-    color: #fff;
-    font-size: 38px;
-    font-weight: 600;
-    line-height: 1;
   }
   #scoringPage .score-layout {
     grid-template-areas: "content" "navigation";

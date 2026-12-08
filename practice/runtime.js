@@ -53,13 +53,20 @@ export class PracticeRuntime {
   requireLock(t){const lock=this.locks.get(t.id);if(lock?.sessionId!==this.session.id)fail('LOCK_REQUIRED');}
   publication(){return{publicationId:'practice-fixed-publication',competitionId:this.config.competition.id,revision:1,order:[...this.config.lottery.order],publisherId:'practice-publisher',publishedAt:'2026-12-01T00:00:00.000Z',auditId:'practice-not-an-audit'};}
   lottery(t){const r=this.run(t),p=this.publication();return{competitionId:t.competitionId,mode:'FIXED',revision:1,publicationId:p.publicationId,publication:p,locked:true,bound:true,...r,scope:this.scopeOf(t),draw:{randomId:`practice-draw-${r.runId}`,revision:1,scope:this.scopeOf(t),slotOrder:[...p.order]}};}
-  rows(){return this.assignment().teamIds.map(id=>{const s=this.results.get(id);return{teamId:id,status:s?'SUBMITTED':'NOT_STARTED',score:s?.payload.totalScore??null,submissionId:s?.submissionId??null,ruleVersion:RULE_VERSION,submittedTime:s?.createdAt??null};});}
+  rows(){return this.assignment().teamIds.map(id=>{
+    const t=this.team(id),s=this.results.get(id),r=this.run(t);
+    return{teamId:id,status:s?'SUBMITTED':'NOT_STARTED',score:s?.payload.totalScore??null,
+      submissionId:s?.submissionId??null,ruleVersion:RULE_VERSION,submittedTime:s?.createdAt??null,
+      ...(s?{operationType:s.payload.operationType??'NORMAL'}:{}),
+      zeroScoreContext:{runId:r.runId,runRevision:r.runRevision,expectedScoreRevision:s?.scoreRevision??0,expectedSubmissionId:s?.submissionId??null}};
+  });}
   official(t){
     const result=this.results.get(t.id);if(!result)return null;
     const r=this.run(t),lot=this.lottery(t),s=copy(result),rev=s.scoreRevision;
-    s.officialResult={resultId:s.resultId,scoreRevision:rev,operationType:'NORMAL',runId:r.runId,runRevision:r.runRevision};
+    const operationType=s.payload.operationType??'NORMAL';
+    s.officialResult={resultId:s.resultId,scoreRevision:rev,operationType,runId:r.runId,runRevision:r.runRevision};
     s.editBaseline={submissionId:s.submissionId,...s.officialResult,resetGeneration:String(this.generation),...this.scopeOf(t),
-      lottery:{mode:'FIXED',drawId:lot.draw.randomId,drawRevision:1,publicationId:lot.publicationId,publicationRevision:1,order:lot.draw.slotOrder},evidenceRevision:rev,carLotteryChecks:[...s.carLotteryChecks]};
+      lottery:{mode:'FIXED',drawId:lot.draw.randomId,drawRevision:1,publicationId:lot.publicationId,publicationRevision:1,order:lot.draw.slotOrder},evidenceRevision:operationType==='ZERO_SCORE'?null:rev,carLotteryChecks:[...s.carLotteryChecks]};
     return s;
   }
   validateInput(raw,checks){
@@ -134,7 +141,7 @@ export class PracticeRuntime {
       if(q.has('teamId')){this.team(q.get('teamId'));return{latest:null,records:[]};}
       if(q.get('competitionId')!==c.id)fail('FORBIDDEN',403);return[];
     }
-    if(p==='/api/r4m-advanced/zero-score'&&method==='POST')fail('R4M_JUDGE_X_DISABLED');
+    if(p==='/api/r4m-advanced/zero-score'&&method==='POST')return this.zeroScore(b);
     if(p.startsWith('/api/locks/')&&method==='POST'){
       const t=this.active(b.teamId),action=p.split('/').at(-1);
       if(action==='acquire'){const lock={teamId:t.id,userId:this.user.id,sessionId:this.session.id,r4mLotteryContext:this.run(t)};this.locks.set(t.id,lock);return lock;}
@@ -164,6 +171,36 @@ export class PracticeRuntime {
     if(p==='/api/submissions'&&method==='POST')return this.commit(b);
     fail('PRACTICE_UNSUPPORTED_API',404,{method,path:p});
   }
+  async zeroScore(b){
+    if(this.config.competition.settings.judgeXEnabled!==true)fail('R4M_JUDGE_X_DISABLED');
+    const t=this.scope(b.scope),epoch=this.generation,actorId=this.user.id,sessionId=this.session.id;
+    if(!/^[A-Za-z0-9._~-]{16,128}$/.test(b.operationKey??'')||
+      !Number.isSafeInteger(b.runRevision)||b.runRevision<1||
+      !Number.isSafeInteger(b.expectedScoreRevision)||b.expectedScoreRevision<0||
+      (b.expectedScoreRevision===0?b.expectedSubmissionId!==null:typeof b.expectedSubmissionId!=='string'||!b.expectedSubmissionId)||
+      (b.correctionReason!==undefined&&(typeof b.correctionReason!=='string'||!b.correctionReason.trim()||b.correctionReason.length>1000))||
+      (b.expectedScoreRevision>0&&!b.correctionReason))fail('R4M_ADV_ZERO_SCORE_REQUEST_INVALID',400);
+    return this.memo('ZERO_SCORE',b.operationKey,b,async()=>{
+      this.requireLock(t);
+      const r=this.run(t),old=this.results.get(t.id);
+      if(b.runId!==r.runId||b.runRevision!==r.runRevision)fail('R4M_ADV_ZERO_SCORE_RUN_REVISION_STALE');
+      if(b.expectedScoreRevision!==(old?.scoreRevision??0)||b.expectedSubmissionId!==(old?.submissionId??null))fail('R4M_ADV_ZERO_SCORE_RESULT_CONFLICT');
+      const submissionId='r4m-adv-zero-'+await digest(`R4M_ADVANCED_ZERO_SCORE\0${actorId}\0${b.operationKey}`);
+      if(epoch!==this.generation)fail('R4M_ADVANCED_STALE_RESET_REAUTHORIZE');
+      const operationType='ZERO_SCORE',operationId='r4m-advanced:ZERO_SCORE:'+this.id('zero');
+      const resultId=old?.resultId??this.id('result'),scoreRevision=b.expectedScoreRevision+1,createdAt=now(),scope=this.scopeOf(t);
+      const {runId,runRevision}=r;
+      const payload={totalScore:0,operationType,resultId,runId,runRevision,scoreRevision};
+      const revision={...scope,scoreRevisionId:this.id('revision'),resultId,submissionId,runId,runRevision,
+        evidenceRevision:null,operationType,scoreRevision,previousSubmissionId:b.expectedSubmissionId,
+        actorId,sessionId,createdAt,reason:b.correctionReason?.trim()??null};
+      const score={id:this.id('score'),submissionId,...scope,userId:actorId,sessionId,eventId:t.eventId,moduleId:'r4m-advanced',
+        ruleVersion:RULE_VERSION,status:'ACCEPTED',payload,createdAt,scoreRevision,resultId,
+        carLotteryChecks:Array(9).fill('UNASSESSED'),practiceOnly:true};
+      this.results.set(t.id,copy(score));this.history.push(copy(score));this.drafts.delete(`${actorId}:${t.id}`);
+      return{score,revision,operationId,operationType,teamId:t.id,runId,resultId,scoreRevision,idempotent:false,practiceOnly:true};
+    });
+  }
   async prepare(b){
     const epoch=this.generation,t=this.scope(b.scope);this.requireLock(t);const r=this.run(t);
     return this.memo('PREPARE',b.operationKey,b,async()=>{
@@ -176,9 +213,11 @@ export class PracticeRuntime {
       if(old){
         if(draft.payload.correctionBaseSubmissionId!==old.submissionId)fail('OFFICIAL_BASELINE_STALE');
         const proof=draft.payload.correctionReview;
-        if(proof){const identity=carLotteryDraftIdentity({competition:this.config.competition,team:t,judgeId:this.user.id,sessionId:this.session.id,resetIdentity:{competitionId:t.competitionId,sessionId:this.session.id,generation:String(this.generation)},lottery:this.lottery(t),context:r,submissionId:old.submissionId});if(proof.schemaVersion!==1||!equal(proof.identity,identity)||proof.baselineContent!==JSON.stringify(officialEditContent(old.payload.rawInput)))fail('CORRECTION_REVIEW_SCOPE_INVALID');}
-        if(!officialCorrectionChanged(old.payload.rawInput,raw,old.carLotteryChecks,checks))fail('NO_SCORING_CHANGES');
-        if(old.payload.rawInput.studentSignature===raw.studentSignature)fail('FRESH_SIGNATURE_REQUIRED');
+        if(proof&&old.payload.operationType!=='ZERO_SCORE'){const identity=carLotteryDraftIdentity({competition:this.config.competition,team:t,judgeId:this.user.id,sessionId:this.session.id,resetIdentity:{competitionId:t.competitionId,sessionId:this.session.id,generation:String(this.generation)},lottery:this.lottery(t),context:r,submissionId:old.submissionId});if(proof.schemaVersion!==1||!equal(proof.identity,identity)||proof.baselineContent!==JSON.stringify(officialEditContent(old.payload.rawInput)))fail('CORRECTION_REVIEW_SCOPE_INVALID');}
+        if(old.payload.operationType!=='ZERO_SCORE'){
+          if(!officialCorrectionChanged(old.payload.rawInput,raw,old.carLotteryChecks,checks))fail('NO_SCORING_CHANGES');
+          if(old.payload.rawInput.studentSignature===raw.studentSignature)fail('FRESH_SIGNATURE_REQUIRED');
+        }
       }
       const preparation={preparationId:this.id('prepare'),proposedSubmissionId:this.id('submission'),proposedScoreRevision:(old?.scoreRevision||0)+1,displayedScoreFingerprint:await this.fingerprint(calculated),runId:r.runId,runRevision:r.runRevision,scope:this.scopeOf(t)};
       if(epoch!==this.generation)fail('R4M_ADVANCED_STALE_RESET_REAUTHORIZE');
@@ -232,7 +271,7 @@ export class PracticeRuntime {
       if(!a||b.submissionId!==p.preparation.proposedSubmissionId||b.competitionId!==t.competitionId||b.eventId!==t.eventId||b.moduleId!=='r4m-advanced'||b.ruleVersion!==RULE_VERSION||!equal(b.payload?.rawInput,p.raw)||draft?.revision!==p.draftRevision||p.base!==(current?.submissionId??null)||b.statementVersion!==a.request.statementVersion||b.statementText!==a.request.statementText)fail('COMMIT_BINDING_MISMATCH');
       const calculated=this.validateInput(p.raw,p.checks);
       if(!equal(b.payload.calculated,calculated.calculated)||b.payload.totalScore!==calculated.totalScore)fail('SCORE_READBACK_MISMATCH');
-      const score={id:this.id('score'),submissionId:b.submissionId,teamId:t.id,userId:this.user.id,eventId:t.eventId,competitionId:t.competitionId,moduleId:'r4m-advanced',ruleVersion:RULE_VERSION,status:'ACCEPTED',payload:{rawInput:copy(p.raw),calculated:calculated.calculated,totalScore:calculated.totalScore,scoring:{moduleId:'r4m-advanced',ruleVersion:RULE_VERSION}},createdAt:now(),scoreRevision:p.preparation.proposedScoreRevision,resultId:this.id('result'),carLotteryChecks:copy(p.checks),practiceOnly:true};
+      const score={id:this.id('score'),submissionId:b.submissionId,teamId:t.id,userId:this.user.id,eventId:t.eventId,competitionId:t.competitionId,moduleId:'r4m-advanced',ruleVersion:RULE_VERSION,status:'ACCEPTED',payload:{rawInput:copy(p.raw),calculated:calculated.calculated,totalScore:calculated.totalScore,scoring:{moduleId:'r4m-advanced',ruleVersion:RULE_VERSION}},createdAt:now(),scoreRevision:p.preparation.proposedScoreRevision,resultId:current?.payload?.operationType==='ZERO_SCORE'?current.resultId:this.id('result'),carLotteryChecks:copy(p.checks),practiceOnly:true};
       const commitOperationId=this.id('commit');
       const commitIdentity={actorId:this.user.id,competitionId:t.competitionId,categoryId:t.categoryId,teamId:t.id,runId:p.preparation.runId,submissionId:b.submissionId,preparationId:b.preparationId,commitOperationId,operationKeyDigest:await digest(`R4M_ADVANCED_COMMIT\0${b.commitOperationKey}`),requestFingerprint:await this.fingerprint(b),scoreId:score.id,scoreRevisionId:this.id('revision'),scoreRevision:score.scoreRevision,resultId:score.resultId};
       if(epoch!==this.generation)fail('R4M_ADVANCED_STALE_RESET_REAUTHORIZE');

@@ -22,7 +22,7 @@
       ],
       "inspectionEnabled": false,
       "inspectionRevision": 1,
-      "judgeXEnabled": false,
+      "judgeXEnabled": true,
       "judgeXRevision": 1
     }
   },

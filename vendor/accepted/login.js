@@ -17,7 +17,7 @@ const GM_ADVANCED_PAGES = {
   'creative-stage': '/gm-judge-practice/vendor/accepted/gm-advanced/judge/creative-stage.html?practice=1.0.2',
   'overall-design': '/gm-judge-practice/vendor/accepted/gm-advanced/judge/overall-design.html?practice=1.0.2'
 };
-const GM_ADVANCED_INDEX_PATH = '/gm-judge-practice/vendor/accepted/gm-advanced/judge/index.html?practice=1.0.2';
+const GM_ADVANCED_INDEX_PATH = '/gm-judge-practice/vendor/accepted/gm-advanced/judge/index.html?practice=1.0.2-international-judge-x';
 let starting = true;
 let loginBusy = false;
 let logoutPending = FORCE_LOGOUT;
@@ -82,7 +82,7 @@ async function routeLoggedInUser(user) {
   }
   if (user.role === 'HEAD_JUDGE') {
     setStatus('Login successful. Opening R4M Chief Judge...', 'success');
-    openApp('/gm-judge-practice/vendor/accepted/r4m-advanced/chief-judge/index.html?practice=1.0.2');
+    openApp('/gm-judge-practice/vendor/accepted/r4m-advanced/chief-judge/index.html?practice=1.0.2-international-judge-x');
     return;
   }
   if (user.role === 'PRINTER') {
@@ -141,23 +141,23 @@ async function routeLoggedInUser(user) {
   const jrAssignment = assignedCompetitions.find((competition) => competition.moduleId === 'jr-programmer');
   if (jrAssignment && assignedCompetitions.every((competition) => competition.moduleId === 'jr-programmer')) {
     setStatus('Opening Jr Programmer...', 'success');
-    openApp('/gm-judge-practice/vendor/accepted/jr-programmer/judge/index.html?practice=1.0.2');
+    openApp('/gm-judge-practice/vendor/accepted/jr-programmer/judge/index.html?practice=1.0.2-international-judge-x');
     return;
   }
   const r4mAdvancedAssignment = assignedCompetitions.find((competition) => competition.moduleId === 'r4m-advanced');
   if (r4mAdvancedAssignment && assignedCompetitions.every((competition) => competition.moduleId === 'r4m-advanced')) {
     setStatus('Opening R4M Advanced...', 'success');
-    openApp('/gm-judge-practice/vendor/accepted/r4m-advanced/judge/index.html?practice=1.0.2');
+    openApp('/gm-judge-practice/vendor/accepted/r4m-advanced/judge/index.html?practice=1.0.2-international-judge-x');
     return;
   }
   const r4mBasicAssignment = assignedCompetitions.find((competition) => competition.moduleId === 'r4m-basic');
   if (r4mBasicAssignment && assignedCompetitions.every((competition) => competition.moduleId === 'r4m-basic')) {
     setStatus('Opening R4M Basic...', 'success');
-    openApp('/gm-judge-practice/vendor/accepted/r4m-basic/judge/index.html?practice=1.0.2');
+    openApp('/gm-judge-practice/vendor/accepted/r4m-basic/judge/index.html?practice=1.0.2-international-judge-x');
     return;
   }
   setStatus('Opening Judge page...', 'success');
-  openApp('/gm-judge-practice/vendor/accepted/judge/index.html?practice=1.0.2');
+  openApp('/gm-judge-practice/vendor/accepted/judge/index.html?practice=1.0.2-international-judge-x');
 }
 
 async function login() {
